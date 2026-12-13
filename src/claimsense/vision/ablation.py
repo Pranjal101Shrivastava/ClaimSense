@@ -18,8 +18,8 @@ from sklearn.preprocessing import StandardScaler
 from torch.utils.data import DataLoader
 
 from claimsense.config import METRICS, device, params, quick_mode, seed_everything, write_json
-from claimsense.viz import plots
 from claimsense.vision.data import CLASS_TO_IDX, DamageDataset, build_transforms, load_split_frames
+from claimsense.viz import plots
 
 
 @torch.no_grad()

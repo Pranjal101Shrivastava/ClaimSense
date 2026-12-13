@@ -18,9 +18,9 @@ from sklearn.manifold import TSNE
 from sklearn.metrics import classification_report, f1_score, roc_auc_score
 
 from claimsense.config import DATA_RAW, METRICS, MODELS, SAMPLES, device, params, seed_everything, write_json
-from claimsense.viz import plots
 from claimsense.vision.data import CLASS_TO_IDX, CLASSES, PRETTY, load_split_frames
 from claimsense.vision.model import DamagePredictor
+from claimsense.viz import plots
 
 SAMPLE_NAMES = {"F_Breakage": "front_breakage", "F_Crushed": "front_crushed", "F_Normal": "front_normal",
                 "R_Breakage": "rear_breakage", "R_Crushed": "rear_crushed", "R_Normal": "rear_normal"}

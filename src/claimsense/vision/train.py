@@ -24,9 +24,9 @@ from sklearn.metrics import f1_score
 from torch.utils.tensorboard import SummaryWriter
 
 from claimsense.config import METRICS, MODELS, TB_LOGS, device, params, quick_mode, seed_everything, write_json
-from claimsense.viz import plots
 from claimsense.vision import model as M
 from claimsense.vision.data import CLASSES, make_loaders
+from claimsense.viz import plots
 
 
 def warmup_cosine(total_steps: int, warmup_steps: int):

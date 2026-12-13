@@ -1,0 +1,46 @@
+# Continuous training (CT) on a free GitHub-hosted CPU runner: full pipeline, promotion gate, then the new
+# models, metrics, figures, TensorBoard logs and MLflow store are committed back to the repository.
+# Manual by default (Actions tab -> train -> Run workflow) plus a monthly schedule. Free for public repos.
+name: train
+on:
+  workflow_dispatch:
+    inputs:
+      live_agents:
+        description: "Run the agent evaluation with Gemini (needs the GEMINI_API_KEY repository secret)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 6 1 * *"
+permissions:
+  contents: write
+concurrency: {group: train, cancel-in-progress: false}
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env: {CLAIMSENSE_DEVICE: cpu, MLFLOW_DISABLE_AGENT_HINT: "1", CLAIMSENSE_OFFLINE: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - name: Install
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt && pip install -e .
+      - name: Data, models and evaluation
+        run: python -m claimsense.pipeline --to monitor 2>&1 | tee reports/train_run.txt
+      - name: Live agent evaluation (Gemini free tier)
+        if: ${{ inputs.live_agents }}
+        env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", CLAIMSENSE_OFFLINE: "0"}
+        run: python -m claimsense.evaluation.agent_eval
+      - name: Promotion gate
+        run: python -m claimsense.registry
+      - name: Commit artifacts
+        run: |
+          git config user.name "claimsense-ct"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f models/damage_classifier.pt models/damage_classifier.json models/fraud_model.joblib \
+            models/rag_index.pkl reports/metrics reports/figures reports/train_run.txt app/samples runs mlflow.db \
+            data/raw/manifest.json
+          git commit -m "CT run ${{ github.run_number }}: retrained models and evaluation artifacts [skip ci]" || echo "nothing to commit"
+          git pull --rebase origin main && git push

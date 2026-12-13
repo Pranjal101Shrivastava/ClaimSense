@@ -1,0 +1,45 @@
+# Continuous integration: lint, unit tests, then a tiny end-to-end run of the whole pipeline on CPU
+# (CLAIMSENSE_QUICK=1: 20 photos per class, 2 epochs, 3 Optuna trials, offline agents). Free on public repos.
+name: ci
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "report/**", "presentation/**", "reports/**", "runs/**", "models/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: {group: ci-${{ github.ref }}, cancel-in-progress: true}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env: {CLAIMSENSE_OFFLINE: "1", CLAIMSENSE_DEVICE: cpu, MLFLOW_DISABLE_AGENT_HINT: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - name: Install
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt pytest ruff && pip install -e .
+      - name: Lint
+        run: ruff check src tests app
+      - name: Unit tests
+        run: pytest
+      - name: Smoke-run the full pipeline (quick mode)
+        env: {CLAIMSENSE_QUICK: "1"}
+        run: python -m claimsense.pipeline --skip gate
+      - name: Quality floors on the smoke run
+        run: |
+          python - <<'PY'
+          import json
+          rag = json.load(open("reports/metrics/rag_eval.json"))
+          r4 = rag["methods"]["Hybrid (RRF)"]["recall@4"]
+          assert r4 >= 0.70, f"retrieval recall@4 {r4} below floor"
+          ag = json.load(open("reports/metrics/agent_eval_offline.json"))
+          assert ag["deterministic_checks_pass_rate"]["no_fraud_language_to_customer"] == 1.0
+          print("retrieval recall@4", r4, "| offline agent route accuracy", ag["route_accuracy"])
+          PY
+      - name: End-to-end test with the smoke models
+        run: pytest tests/test_rag_and_agents.py

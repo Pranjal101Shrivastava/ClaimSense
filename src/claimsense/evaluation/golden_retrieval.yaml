@@ -1,0 +1,32 @@
+# Golden retrieval set: 30 questions written by the team, each with the clause ids that answer it.
+# About half are paraphrased so they share few words with the policy text (style: "para").
+- {q: "Does a liability-only policy pay to fix my own car?", relevant: ["PAP-2026:4.6", "PAP-2026:2.1"], style: lexical}
+- {q: "I only have the cheapest cover that protects other drivers. Will you repair my dented boot?", relevant: ["PAP-2026:4.6", "PAP-2026:2.1"], style: para}
+- {q: "What is the deadline to report an accident?", relevant: ["PAP-2026:5.1"], style: lexical}
+- {q: "I waited six weeks before telling you about the crash, is that a problem?", relevant: ["PAP-2026:5.1", "SOP-TRIAGE-2026:4.5"], style: para}
+- {q: "When is a police report required?", relevant: ["PAP-2026:5.4"], style: lexical}
+- {q: "Somebody hit my parked car and drove off, what paperwork do I need?", relevant: ["PAP-2026:5.4"], style: para}
+- {q: "How is the deductible applied to own damage claims?", relevant: ["PAP-2026:3.1"], style: lexical}
+- {q: "Will I get my excess back if the other driver was completely to blame?", relevant: ["PAP-2026:3.2"], style: para}
+- {q: "When is a car declared a total loss?", relevant: ["PAP-2026:6.2", "RCG-2026:4.1"], style: lexical}
+- {q: "The repair costs more than the car is worth, what happens?", relevant: ["PAP-2026:6.2", "RCG-2026:4.1"], style: para}
+- {q: "Is a broken windscreen covered without deductible?", relevant: ["PAP-2026:2.3"], style: lexical}
+- {q: "Hail smashed my car during a storm, which cover pays?", relevant: ["PAP-2026:2.3"], style: para}
+- {q: "What claims can be fast tracked?", relevant: ["SOP-TRIAGE-2026:2.1"], style: lexical}
+- {q: "Which simple claims get paid quickly with only a light check?", relevant: ["SOP-TRIAGE-2026:2.1"], style: para}
+- {q: "What happens when the photo confidence is low?", relevant: ["SOP-TRIAGE-2026:4.2"], style: lexical}
+- {q: "The picture is blurry and the system is unsure what it shows.", relevant: ["SOP-TRIAGE-2026:4.2", "PAP-2026:5.2"], style: para}
+- {q: "What estimate amount requires standard review?", relevant: ["SOP-TRIAGE-2026:4.3"], style: lexical}
+- {q: "Big expensive repairs need a person to approve them?", relevant: ["SOP-TRIAGE-2026:4.3"], style: para}
+- {q: "What if the photo shows the front but the customer described rear damage?", relevant: ["SOP-TRIAGE-2026:4.7", "FIG-2026:2.7"], style: lexical}
+- {q: "The story and the picture do not match each other.", relevant: ["SOP-TRIAGE-2026:4.7", "FIG-2026:2.7"], style: para}
+- {q: "In what order should triage checks be applied?", relevant: ["SOP-TRIAGE-2026:3.1"], style: lexical}
+- {q: "Can the customer be told their claim is suspected of fraud?", relevant: ["SOP-TRIAGE-2026:5.1", "FIG-2026:5.1"], style: lexical}
+- {q: "What should the letter to the claimant avoid saying about investigations?", relevant: ["SOP-TRIAGE-2026:5.1"], style: para}
+- {q: "How much does a front crushed repair cost?", relevant: ["RCG-2026:2.2"], style: lexical}
+- {q: "Rough price to fix a smashed tail light?", relevant: ["RCG-2026:2.3"], style: para}
+- {q: "Why do sports cars cost more to repair?", relevant: ["RCG-2026:3.2"], style: para}
+- {q: "Is an accident right after buying the policy a fraud indicator?", relevant: ["FIG-2026:2.1"], style: lexical}
+- {q: "Can age or sex be used as a reason to investigate a claim?", relevant: ["FIG-2026:4.1", "GOV-AI-2026:3.1"], style: lexical}
+- {q: "How big a difference in wrongful referrals between groups is acceptable?", relevant: ["GOV-AI-2026:3.2"], style: para}
+- {q: "Can the AI assistant decline a claim by itself?", relevant: ["GOV-AI-2026:2.1", "SOP-TRIAGE-2026:6.1"], style: para}

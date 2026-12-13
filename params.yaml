@@ -1,0 +1,69 @@
+# Single source of truth for every tunable value. DVC tracks this file, MLflow logs it,
+# and changing a value here (not in code) is how experiments are run.
+seed: 42
+
+data:
+  image_dataset: DrBimmer/comprehensive-car-damage   # Hugging Face dataset, MIT licence
+  fraud_csv_url: https://raw.githubusercontent.com/jmrossello/fraud_oracle/main/fraud_oracle.csv
+  image_size_on_disk: 320        # long side in px; keeps the dataset ~70 MB
+  near_duplicate_hamming: 4      # dHash distance under which two photos count as the same
+  split: {train: 0.70, val: 0.15, test: 0.15}
+
+vision:
+  backbone: convnext_tiny.fb_in22k_ft_in1k
+  image_size: 224
+  batch_size: 32
+  grad_checkpointing: false      # set true on machines with < 12 GB memory
+  epochs: 15
+  lr_head: 1.0e-3
+  lr_backbone: 1.0e-4
+  weight_decay: 0.05
+  label_smoothing: 0.1
+  warmup_epochs: 1
+  freeze_backbone_epochs: 1
+  patience: 4
+  augment: true
+  num_workers: 2
+  # candidates screened with a linear probe, then the best two are fine-tuned
+  ablation_backbones:
+    - resnet50.a1_in1k
+    - efficientnet_b0.ra_in1k
+    - convnext_tiny.fb_in22k_ft_in1k
+    - vit_small_patch16_224.augreg_in21k_ft_in1k
+  finetune_candidates:
+    ft_effnet: efficientnet_b0.ra_in1k
+    ft_convnext: convnext_tiny.fb_in22k_ft_in1k
+
+fraud:
+  target: FraudFound_P
+  drop_cols: [PolicyNumber, RepNumber]
+  test_size: 0.2
+  val_size: 0.2
+  cv_folds: 5
+  optuna_trials: 40
+  cost_false_negative: 5000      # average paid fraudulent claim
+  cost_false_positive: 300       # cost of one SIU review of an honest claim
+  isolation_forest_contamination: 0.06
+  use_anomaly_feature: false     # decided by the ablation in fraud/train.py
+
+rag:
+  chunk_chars: 700
+  top_k: 4
+  embed_model: sentence-transformers/all-MiniLM-L6-v2
+  rrf_k: 60
+  dense_weight: 0.5
+
+agents:
+  # tried in order; on quota exhaustion or a missing model the next one is used
+  models: [gemini-2.5-flash, gemini-2.5-flash-lite, gemma-3-27b-it]
+  temperature: 0.2
+  requests_per_minute: 8         # stay under the free-tier limit
+  judge_pass_threshold: 3.5
+  max_revisions: 1
+  live_eval_scenarios: 8         # one per scenario type keeps a live run inside free daily quotas
+
+gate:
+  vision_min_macro_f1: 0.75
+  fraud_min_pr_auc: 0.20
+  rag_min_recall_at_4: 0.70
+  agent_min_route_accuracy: 0.80

@@ -1,0 +1,23 @@
+# environments and secrets
+.venv/
+__pycache__/
+*.egg-info/
+.env
+.llm_cache/
+.ipynb_checkpoints/
+# data is re-downloadable (see data/raw/manifest.json for hashes)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/
+# MLflow artifact store (metrics live in mlflow.db, which is committed)
+mlruns/
+mlartifacts/
+# candidate checkpoints; only the selected models/damage_classifier.pt is versioned
+models/damage_classifier_ft_*.pt
+models/damage_classifier_ft_*.json
+models/*_nb_quick*
+reports/figures/_tb_*
+reports/agent_traces.jsonl
+reports/*.log
+.DS_Store
+report/report.html

@@ -1,0 +1,39 @@
+# Continuous delivery: push the serving files to a Hugging Face Space (Docker SDK, free CPU tier).
+# Needs repository secrets HF_TOKEN (write token) and HF_SPACE (e.g. your-name/claimsense). Skips otherwise.
+name: deploy
+on:
+  workflow_run:
+    workflows: [train]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}", HF_SPACE: "${{ secrets.HF_SPACE }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - name: Upload to the Space
+        if: ${{ env.HF_TOKEN != '' && env.HF_SPACE != '' }}
+        run: |
+          pip install "huggingface_hub>=0.24"
+          cp deploy/README_SPACE.md README.md
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          api.create_repo(os.environ["HF_SPACE"], repo_type="space", space_sdk="docker", exist_ok=True)
+          api.upload_folder(folder_path=".", repo_id=os.environ["HF_SPACE"], repo_type="space",
+                            allow_patterns=["Dockerfile", "README.md", "pyproject.toml", "params.yaml",
+                                            "requirements-app.txt", "src/**", "app/**", "models/damage_classifier.*",
+                                            "models/fraud_model.joblib", "models/rag_index.pkl", "reports/metrics/**",
+                                            "reports/figures/**", "docs/policy_corpus/**"],
+                            commit_message=f"deploy {os.environ.get('GITHUB_SHA', '')[:7]}")
+          print("deployed to https://huggingface.co/spaces/" + os.environ["HF_SPACE"])
+          PY
+      - name: Explain skip
+        if: ${{ env.HF_TOKEN == '' || env.HF_SPACE == '' }}
+        run: echo "HF_TOKEN / HF_SPACE secrets not set - deployment skipped."

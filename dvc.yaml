@@ -1,0 +1,66 @@
+# Reproducible pipeline (Wilson ch. 'Experiment tracking & reproducibility'). Run: dvc repro
+# Without DVC the same stages run with: python -m claimsense.pipeline
+stages:
+  download:
+    cmd: python -m claimsense.data.download
+    deps: [src/claimsense/data/download.py]
+    params: [data.image_dataset, data.fraud_csv_url, data.image_size_on_disk]
+    outs: [data/raw/images, data/raw/fraud_oracle.csv]
+  prepare:
+    cmd: python -m claimsense.data.prepare
+    deps: [src/claimsense/data/prepare.py, data/raw/images, data/raw/fraud_oracle.csv]
+    params: [seed, data.split, data.near_duplicate_hamming, fraud.test_size, fraud.val_size]
+    outs: [data/processed]
+    metrics: [{reports/metrics/data_summary.json: {cache: false}}]
+  validate:
+    cmd: python -m claimsense.data.validate
+    deps: [src/claimsense/data/validate.py, data/processed]
+    metrics: [{reports/metrics/data_validation.json: {cache: false}}]
+  vision_ablation:
+    cmd: python -m claimsense.vision.ablation
+    deps: [src/claimsense/vision, data/processed]
+    params: [vision.ablation_backbones]
+    metrics: [{reports/metrics/vision_backbone_ablation.json: {cache: false}}]
+  train_vision:
+    cmd: python -m claimsense.vision.train --candidates && python -m claimsense.vision.select
+    deps: [src/claimsense/vision, data/processed]
+    params: [vision]
+    outs: [models/damage_classifier.pt]
+    metrics: [{reports/metrics/vision_selection.json: {cache: false}}]
+  evaluate_vision:
+    cmd: python -m claimsense.vision.evaluate
+    deps: [models/damage_classifier.pt, src/claimsense/vision/evaluate.py]
+    metrics: [{reports/metrics/vision_eval.json: {cache: false}}]
+  train_fraud:
+    cmd: python -m claimsense.fraud.train
+    deps: [src/claimsense/fraud, data/processed]
+    params: [fraud]
+    outs: [models/fraud_model.joblib]
+    metrics: [{reports/metrics/fraud_train.json: {cache: false}}]
+  evaluate_fraud:
+    cmd: python -m claimsense.fraud.evaluate && python -m claimsense.evaluation.fairness
+    deps: [models/fraud_model.joblib]
+    metrics: [{reports/metrics/fraud_eval.json: {cache: false}}, {reports/metrics/fairness.json: {cache: false}}]
+  build_index:
+    cmd: python -m claimsense.rag.retriever
+    deps: [docs/policy_corpus, src/claimsense/rag]
+    params: [rag]
+    outs: [models/rag_index.pkl]
+  evaluate_rag:
+    cmd: python -m claimsense.evaluation.rag_eval
+    deps: [models/rag_index.pkl, src/claimsense/evaluation/golden_retrieval.yaml]
+    metrics: [{reports/metrics/rag_eval.json: {cache: false}}]
+  evaluate_agents:
+    cmd: python -m claimsense.evaluation.agent_eval
+    deps: [src/claimsense/agents, models/damage_classifier.pt, models/fraud_model.joblib, models/rag_index.pkl]
+    params: [agents]
+    metrics: [{reports/metrics/agent_eval_offline.json: {cache: false}}]
+  monitor:
+    cmd: python -m claimsense.monitoring.drift
+    deps: [models/fraud_model.joblib, src/claimsense/monitoring]
+    metrics: [{reports/metrics/drift_report.json: {cache: false}}]
+  gate:
+    cmd: python -m claimsense.registry
+    deps: [reports/metrics/vision_eval.json, reports/metrics/fraud_eval.json]
+    params: [gate]
+    metrics: [{reports/metrics/gate.json: {cache: false}}]

@@ -233,7 +233,7 @@ def build(team: str, repo: str):
                   "Tested: unit, data-contract, quick end-to-end pipeline on every push (GitHub Actions)",
                   "Gated: promotion only if floors met and not worse than champion",
                   "Trained: Colab T4 notebook + monthly/manual CT workflow on a free CPU runner",
-                  "Served: Docker -> Hugging Face Space (Streamlit)",
+                  "Served: Streamlit Community Cloud (redeploys on push) + Docker image",
                   "Monitored: PSI per feature + prediction drift -> retrain trigger",
                   "AWS mapping: SageMaker Pipelines + Model Registry + Bedrock (designed, not billed)"],
               w=Inches(6.6), size=15)
@@ -244,7 +244,7 @@ def build(team: str, repo: str):
                       f"Simulated new channel: {b1['n_alert']} alerts, prediction PSI {b1['prediction_psi']}, "
                       f"retrain = {b1['retrain_triggered']}"], x=Inches(7.2), y=Inches(4.0), w=Inches(5.8), size=14)
 
-    s = d.slide("Live demo", "Streamlit app on Hugging Face Spaces",
+    s = d.slide("Live demo", "Streamlit app on Streamlit Community Cloud",
                 "Run 3 presets: fast track, photo mismatch -> SIU, liability-only -> not covered.")
     d.bullets(s, ["Pick a preset or upload a photo, edit the claim form",
                   "See each agent's evidence: Grad-CAM, SHAP factors, cited clauses",

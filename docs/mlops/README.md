@@ -12,7 +12,7 @@ evidence, monitor in production and plan retraining.
 | 04 | [Model card: damage classifier](04_model_card_vision.md) | intended use, data, metrics, limits | `vision/` |
 | 05 | [Model card: fraud model](05_model_card_fraud.md) | intended use, cost-based threshold, fairness | `fraud/` |
 | 06 | [Testing strategy](06_testing_strategy.md) | unit, data, model-quality, agent tests, CI smoke run | `tests/`, `ci.yml` |
-| 07 | [Deployment & serving](07_deployment_and_serving.md) | Docker, Hugging Face Space, promotion gate, rollback | `Dockerfile`, `deploy.yml` |
+| 07 | [Deployment & serving](07_deployment_and_serving.md) | Streamlit Community Cloud, Docker, promotion gate, rollback | `Dockerfile`, `deploy.yml` |
 | 08 | [Monitoring & retraining](08_monitoring_and_retraining.md) | PSI, prediction drift, triggers, CT workflow | `monitoring/`, `train.yml` |
 | 09 | [Responsible AI](09_responsible_ai.md) | fairness audit, explanations, human oversight | `evaluation/fairness.py` |
 | 10 | [Runbook](10_runbook.md) | how to retrain, roll back, rotate keys, handle incidents | - |

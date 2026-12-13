@@ -1,4 +1,4 @@
-# Serving only (Docker / Hugging Face Space). torch CPU is installed separately in the Dockerfile.
+# Serving only (Docker image). torch CPU is installed separately in the Dockerfile.
 timm>=1.0.9
 pandas>=2.1
 pyarrow>=15

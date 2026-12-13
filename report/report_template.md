@@ -163,7 +163,7 @@ records parameters, metrics, figures and models and hosts a Model Registry with 
 records training curves, learning rates, per-epoch confusion matrices and augmented batches. A promotion gate
 registers a candidate only if it clears absolute floors and is not worse than the champion. GitHub Actions run CI
 (lint, unit tests, a full quick-mode pipeline run, a retrieval floor and an end-to-end agent test), continuous training
-on a free CPU runner that commits the new artifacts, and deployment of the Docker image to Hugging Face Spaces; the
+on a free CPU runner that commits the new artifacts, and deployment of the app to Streamlit Community Cloud (which redeploys on every push) with a Docker image for other hosts; the
 Colab notebook re-runs the same pipeline on a free GPU. Monitoring computes per-feature population stability indices,
 a prediction-drift PSI and the referral rate, with a retraining trigger. Every LLM call is logged with agent, model,
 latency, tokens and status. An AWS mapping (SageMaker Pipelines, Model Registry, Bedrock) is provided but not run.

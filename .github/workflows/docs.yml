@@ -12,7 +12,7 @@ on:
         default: "Pranjal Shrivastava, Pratham Rajesh, Venkata Rama Gowri Preetam Gunisetty"
       app_url:
         description: "Live demo URL"
-        default: "(Hugging Face Space link added after deployment)"
+        default: "(Streamlit Community Cloud link added after deployment)"
 permissions:
   contents: write
 jobs:
@@ -31,7 +31,7 @@ jobs:
       - name: Build report and deck
         env:
           TEAM: ${{ inputs.team || 'Pranjal Shrivastava, Pratham Rajesh, Venkata Rama Gowri Preetam Gunisetty' }}
-          APP_URL: ${{ inputs.app_url || '(Hugging Face Space link added after deployment)' }}
+          APP_URL: ${{ inputs.app_url || '(Streamlit Community Cloud link added after deployment)' }}
         run: |
           python report/build_report.py --team "$TEAM" --app "$APP_URL"
           python presentation/build_deck.py --team "$TEAM"

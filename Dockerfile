@@ -1,4 +1,4 @@
-# Serving image for the Streamlit demo (Hugging Face Spaces, Docker SDK, free CPU tier).
+# Serving image for the Streamlit demo (any container host; the live demo itself runs on Streamlit Community Cloud).
 FROM python:3.11-slim
 ENV PIP_NO_CACHE_DIR=1 PYTHONUNBUFFERED=1 MLFLOW_DISABLE_AGENT_HINT=1 HF_HOME=/app/.hf \
     STREAMLIT_SERVER_HEADLESS=true STREAMLIT_BROWSER_GATHER_USAGE_STATS=false

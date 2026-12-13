@@ -1,5 +1,6 @@
-# Continuous delivery: push the serving files to a Hugging Face Space (Docker SDK, free CPU tier).
-# Needs repository secrets HF_TOKEN (write token) and HF_SPACE (e.g. your-name/claimsense). Skips otherwise.
+# Optional continuous delivery to a Hugging Face Docker Space. The live demo runs on Streamlit Community Cloud,
+# which redeploys by itself on every push to main. Docker Spaces now need a paid HF plan, so this uploads only
+# when the repository variable HF_SPACE_PRO is 'true' and the HF_TOKEN / HF_SPACE secrets are set.
 name: deploy
 on:
   workflow_run:
@@ -12,12 +13,12 @@ jobs:
   deploy:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
-    env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}", HF_SPACE: "${{ secrets.HF_SPACE }}"}
+    env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}", HF_SPACE: "${{ secrets.HF_SPACE }}", HF_PRO: "${{ vars.HF_SPACE_PRO }}"}
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
       - name: Upload to the Space
-        if: ${{ env.HF_TOKEN != '' && env.HF_SPACE != '' }}
+        if: ${{ env.HF_TOKEN != '' && env.HF_SPACE != '' && env.HF_PRO == 'true' }}
         run: |
           pip install "huggingface_hub>=0.24"
           cp deploy/README_SPACE.md README.md
@@ -35,5 +36,5 @@ jobs:
           print("deployed to https://huggingface.co/spaces/" + os.environ["HF_SPACE"])
           PY
       - name: Explain skip
-        if: ${{ env.HF_TOKEN == '' || env.HF_SPACE == '' }}
-        run: echo "HF_TOKEN / HF_SPACE secrets not set - deployment skipped."
+        if: ${{ env.HF_TOKEN == '' || env.HF_SPACE == '' || env.HF_PRO != 'true' }}
+        run: echo "Hugging Face upload skipped (needs HF_SPACE_PRO=true). The demo is served by Streamlit Community Cloud."

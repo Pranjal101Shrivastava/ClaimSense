@@ -26,7 +26,7 @@ flowchart LR
     K[build RAG index] --> K2[retrieval eval]
     V3 & F2 & K2 --> AG[agent eval] --> MON[drift monitor] --> G{promotion gate}
   end
-  G -- pass --> REG[(MLflow registry<br/>champion)] --> DEP[Docker -> Hugging Face Space]
+  G -- pass --> REG[(MLflow registry<br/>champion)] --> DEP[Streamlit Community Cloud<br/>redeploys on push]
   TB[(TensorBoard runs/)] -.-> Build
   ML[(MLflow mlflow.db)] -.-> Build
 ```

@@ -9,7 +9,7 @@
 | Deliverable | Link |
 |---|---|
 | Executable notebook (Colab, GPU) | [`notebooks/ClaimSense_End_to_End.ipynb`](notebooks/ClaimSense_End_to_End.ipynb) |
-| Live demo (Streamlit) | _Hugging Face Space link - added after deployment_ |
+| Live demo (Streamlit) | _Streamlit Community Cloud link - added after deployment_ |
 | Report (PDF / Word) | [`report/`](report/) |
 | Slide deck | [`presentation/`](presentation/) |
 | Demo video (15 min) | _link added after recording_ |
@@ -48,7 +48,7 @@ flowchart LR
 | Retrieval (RAG) | BM25 + MiniLM dense embeddings + reciprocal-rank fusion over 81 citable policy clauses | BM25 only, dense only |
 | Agents | LangGraph 8-node workflow, Gemini multimodal with JSON schemas, deterministic SOP router, LLM-as-judge + revision loop | offline rule-based agents (ablation) |
 | Auto-evaluation | 24 golden scenarios, rubric judge, deterministic checks, telemetry (latency, tokens, fallbacks) | - |
-| MLOps / AgentOps | DVC, params.yaml, MLflow tracking + registry, TensorBoard, promotion gate, PSI drift monitoring, GitHub Actions CI/CT/CD, Docker, Hugging Face Spaces; AWS SageMaker/Bedrock mapping | - |
+| MLOps / AgentOps | DVC, params.yaml, MLflow tracking + registry, TensorBoard, promotion gate, PSI drift monitoring, GitHub Actions CI/CT/CD, Docker, Streamlit Community Cloud; AWS SageMaker/Bedrock mapping | - |
 
 ## Results
 

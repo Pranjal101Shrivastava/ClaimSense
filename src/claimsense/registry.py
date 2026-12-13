@@ -46,13 +46,22 @@ def main(strict: bool = False):
         if ok:
             with mlflow.start_run(run_name=f"promote-{name}") as run:
                 mlflow.log_metric(key, value)
-                mlflow.log_artifact(str(artifact))
+                mlflow.log_artifact(str(artifact), artifact_path="model")
                 if artifact.with_suffix(".json").exists():
-                    mlflow.log_artifact(str(artifact.with_suffix(".json")))
-            uri = f"runs:/{run.info.run_id}/{artifact.name}"
-            mv = mlflow.register_model(uri, name)
-            client.set_registered_model_alias(name, "champion", mv.version)
-            entry["new_version"] = mv.version
+                    mlflow.log_artifact(str(artifact.with_suffix(".json")), artifact_path="model")
+            try:
+                # Plain files (not mlflow.<flavor>.log_model), so register the artifact folder directly:
+                # works on MLflow 2 and 3 (MLflow 3's register_model only resolves "logged models").
+                try:
+                    client.create_registered_model(name)
+                except Exception:  # noqa: BLE001 - already exists
+                    pass
+                mv = client.create_model_version(name, source=f"{run.info.artifact_uri}/model", run_id=run.info.run_id)
+                client.set_registered_model_alias(name, "champion", mv.version)
+                entry["new_version"] = mv.version
+            except Exception as e:  # noqa: BLE001 - never let registry plumbing break the pipeline
+                entry["registry_error"] = str(e)[:200]
+                print("registry warning:", entry["registry_error"])
         report[name] = entry
         print(name, entry)
     for file, key, floor_key in (("rag_eval.json", None, "rag_min_recall_at_4"),

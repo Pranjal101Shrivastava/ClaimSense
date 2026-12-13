@@ -1,6 +1,6 @@
 ---
 title: "ClaimSense: Multimodal, Multi-Agent Auto-Insurance Claim Triage with Retrieval-Augmented Generation and Automatic Evaluation"
-author: "Member A, Member B, Member C"
+author: "Pranjal Shrivastava, Pratham Rajesh, Venkata Rama Gowri Preetam Gunisetty"
 date: "December 2026"
 ---
 

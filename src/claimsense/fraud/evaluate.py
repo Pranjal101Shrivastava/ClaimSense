@@ -67,10 +67,9 @@ def main():
     # calibration before/after isotonic
     fig, ax = plt.subplots(figsize=(6, 5))
     for label, p, c in (("raw LightGBM", raw, plots.PALETTE[1]), ("isotonic-calibrated", cal, plots.PALETTE[0])):
-        bins = np.quantile(p, np.linspace(0, 1, 11))
-        idx = np.clip(np.digitize(p, bins[1:-1]), 0, 9)
-        ax.plot([p[idx == b].mean() for b in range(10)], [y[idx == b].mean() for b in range(10)], "o-", color=c,
-                label=label)
+        idx = np.clip(np.digitize(p, np.unique(np.quantile(p, np.linspace(0, 1, 11)))[1:-1]), 0, 9)
+        keep = [b for b in range(10) if (idx == b).any()]  # isotonic outputs have ties, so some deciles merge
+        ax.plot([p[idx == b].mean() for b in keep], [y[idx == b].mean() for b in keep], "o-", color=c, label=label)
     lim = max(raw.max(), 0.5)
     ax.plot([0, lim], [0, lim], "--", color="grey", lw=1)
     ax.set(xlabel="predicted fraud probability (decile mean)", ylabel="observed fraud rate",

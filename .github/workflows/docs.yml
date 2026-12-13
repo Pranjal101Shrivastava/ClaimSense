@@ -1,0 +1,45 @@
+# Build the report (PDF + Word) and the slide deck from the committed metrics and figures, then commit them.
+# Runs after a successful training run or manually. Free on public repos.
+name: docs
+on:
+  workflow_run:
+    workflows: [train]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      team:
+        description: "Team member names, comma separated"
+        default: "Member A, Member B, Member C"
+      app_url:
+        description: "Live demo URL"
+        default: "(Hugging Face Space link added after deployment)"
+permissions:
+  contents: write
+jobs:
+  build:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q pandoc
+          pip install matplotlib pandas joblib numpy python-pptx pillow pyyaml python-dotenv
+      - name: Build report and deck
+        env:
+          TEAM: ${{ inputs.team || 'Member A, Member B, Member C' }}
+          APP_URL: ${{ inputs.app_url || '(Hugging Face Space link added after deployment)' }}
+        run: |
+          python report/build_report.py --team "$TEAM" --app "$APP_URL"
+          python presentation/build_deck.py --team "$TEAM"
+      - name: Commit
+        run: |
+          git config user.name "claimsense-docs"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add report/report.md report/ClaimSense_Report.pdf report/ClaimSense_Report.docx presentation/ClaimSense.pptx \
+            reports/figures/architecture.png docs/mlops/results_snapshot.md README.md
+          git commit -m "Build report and deck from latest metrics [skip ci]" || echo "nothing to commit"
+          git pull --rebase origin main && git push

@@ -1,0 +1,109 @@
+{
+  "comparison": [
+    {
+      "model": "Prior (no skill)",
+      "cv_pr_auc": 0.059777321370662634,
+      "cv_pr_auc_std": 0.0
+    },
+    {
+      "model": "Isolation Forest (unsupervised)",
+      "cv_pr_auc": 0.06519702363443916,
+      "cv_pr_auc_std": 0.005330110397597679
+    },
+    {
+      "model": "Logistic regression",
+      "cv_pr_auc": 0.15490006344924132,
+      "cv_pr_auc_std": 0.010625627441965942
+    },
+    {
+      "model": "Random forest",
+      "cv_pr_auc": 0.23295390273726171,
+      "cv_pr_auc_std": 0.030458883899850006
+    },
+    {
+      "model": "XGBoost",
+      "cv_pr_auc": 0.24938638241825967,
+      "cv_pr_auc_std": 0.025363945724523797
+    },
+    {
+      "model": "LightGBM (default)",
+      "cv_pr_auc": 0.24833966065768456,
+      "cv_pr_auc_std": 0.03288944061200468
+    },
+    {
+      "model": "LightGBM (Optuna-tuned)",
+      "cv_pr_auc": 0.2802451559251167,
+      "cv_pr_auc_std": null
+    }
+  ],
+  "ablation": [
+    {
+      "variant": "tuned (final features)",
+      "cv_pr_auc": 0.2802451559251167
+    },
+    {
+      "variant": "+ anomaly score feature",
+      "cv_pr_auc": 0.278622066155751
+    },
+    {
+      "variant": "- engineered features",
+      "cv_pr_auc": 0.245074597055563
+    },
+    {
+      "variant": "- class weighting",
+      "cv_pr_auc": 0.27916260987473984
+    }
+  ],
+  "best_params": {
+    "learning_rate": 0.005849024039322321,
+    "num_leaves": 53,
+    "min_child_samples": 7,
+    "subsample": 0.7429668202060247,
+    "colsample_bytree": 0.8788832850685283,
+    "reg_lambda": 0.0050118395891262406,
+    "min_split_gain": 0.23103265526279834,
+    "n_estimators": 200,
+    "pos_weight_power": 0.47538131186918253
+  },
+  "cv_best_pr_auc": 0.2802451559251167,
+  "threshold": 0.05728033472803346,
+  "val_expected_cost": 366500.0,
+  "val_pr_auc_calibrated": 0.26367737650072687,
+  "n_trials": 40,
+  "features": [
+    "VehiclePrice",
+    "Days_Policy_Accident",
+    "Days_Policy_Claim",
+    "PastNumberOfClaims",
+    "AgeOfVehicle",
+    "AgeOfPolicyHolder",
+    "NumberOfSuppliments",
+    "AddressChange_Claim",
+    "NumberOfCars",
+    "WeekOfMonth",
+    "WeekOfMonthClaimed",
+    "Age",
+    "Deductible",
+    "DriverRating",
+    "Year",
+    "Make",
+    "AccidentArea",
+    "Sex",
+    "MaritalStatus",
+    "Fault",
+    "PolicyType",
+    "VehicleCategory",
+    "PoliceReportFiled",
+    "WitnessPresent",
+    "AgentType",
+    "BasePolicy",
+    "DayOfWeek",
+    "DayOfWeekClaimed",
+    "claim_delay_weeks",
+    "accident_weekend",
+    "claim_weekend",
+    "holder_at_fault",
+    "no_police_no_witness",
+    "month_num"
+  ]
+}

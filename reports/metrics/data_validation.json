@@ -1,0 +1,16 @@
+{
+  "images": {
+    "undecodable": [],
+    "groups_spanning_splits": 0,
+    "min_train_class_count": 214,
+    "classes_present": true,
+    "passed": true
+  },
+  "claims": {
+    "train": "ok",
+    "val": "ok",
+    "test": "ok",
+    "passed": true
+  },
+  "passed": true
+}

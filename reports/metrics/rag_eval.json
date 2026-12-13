@@ -1,0 +1,1477 @@
+{
+  "n_queries": 30,
+  "n_chunks": 81,
+  "methods": {
+    "BM25": {
+      "recall@1": 0.31666666666666665,
+      "recall@4": 0.7,
+      "recall@8": 0.7833333333333333,
+      "mrr": 0.5561507936507937,
+      "ndcg@4": 0.5631072399780709,
+      "recall@4_lexical": 0.8666666666666667,
+      "recall@4_para": 0.5333333333333333
+    },
+    "Dense (MiniLM)": {
+      "recall@1": 0.45,
+      "recall@4": 0.7,
+      "recall@8": 0.9,
+      "mrr": 0.6777777777777777,
+      "ndcg@4": 0.6364786911080385,
+      "recall@4_lexical": 0.8333333333333334,
+      "recall@4_para": 0.5666666666666667
+    },
+    "Hybrid (RRF)": {
+      "recall@1": 0.4666666666666667,
+      "recall@4": 0.7333333333333333,
+      "recall@8": 0.8333333333333334,
+      "mrr": 0.6709259259259259,
+      "ndcg@4": 0.656916930866887,
+      "recall@4_lexical": 0.8666666666666667,
+      "recall@4_para": 0.6
+    }
+  },
+  "per_query": [
+    {
+      "method": "BM25",
+      "q": "Does a liability-only policy pay to fix my own car?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:4.6",
+        "SOP-TRIAGE-2026:2.4",
+        "SOP-TRIAGE-2026:4.1",
+        "PAP-2026:6.1"
+      ],
+      "recall@1": 0.5,
+      "recall@4": 0.5,
+      "recall@8": 0.5,
+      "mrr": 1.0,
+      "ndcg@4": 0.6131471927654584
+    },
+    {
+      "method": "BM25",
+      "q": "I only have the cheapest cover that protects other drivers. Will you repair my dented boot?",
+      "style": "para",
+      "top4": [
+        "SOP-TRIAGE-2026:4.1",
+        "FIG-2026:2.6",
+        "PAP-2026:4.4",
+        "PAP-2026:2.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.5,
+      "recall@8": 1.0,
+      "mrr": 0.25,
+      "ndcg@4": 0.2640681225725909
+    },
+    {
+      "method": "BM25",
+      "q": "What is the deadline to report an accident?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:5.2",
+        "PAP-2026:5.4",
+        "FIG-2026:2.1",
+        "SOP-TRIAGE-2026:2.3"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 1.0,
+      "mrr": 0.14285714285714285,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "BM25",
+      "q": "I waited six weeks before telling you about the crash, is that a problem?",
+      "style": "para",
+      "top4": [
+        "SOP-TRIAGE-2026:4.5",
+        "FIG-2026:2.3",
+        "PAP-2026:5.3",
+        "SOP-TRIAGE-2026:6.1"
+      ],
+      "recall@1": 0.5,
+      "recall@4": 0.5,
+      "recall@8": 0.5,
+      "mrr": 1.0,
+      "ndcg@4": 0.6131471927654584
+    },
+    {
+      "method": "BM25",
+      "q": "When is a police report required?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:5.4",
+        "FIG-2026:2.4",
+        "SOP-TRIAGE-2026:5.2",
+        "FIG-2026:3.1"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "BM25",
+      "q": "Somebody hit my parked car and drove off, what paperwork do I need?",
+      "style": "para",
+      "top4": [
+        "SOP-TRIAGE-2026:5.2",
+        "PAP-2026:6.3",
+        "PAP-2026:5.4",
+        "PAP-2026:4.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@4": 0.5
+    },
+    {
+      "method": "BM25",
+      "q": "How is the deductible applied to own damage claims?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:6.1",
+        "PAP-2026:3.2",
+        "SOP-TRIAGE-2026:1.1",
+        "PAP-2026:3.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.25,
+      "ndcg@4": 0.43067655807339306
+    },
+    {
+      "method": "BM25",
+      "q": "Will I get my excess back if the other driver was completely to blame?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:4.4",
+        "PAP-2026:3.2",
+        "PAP-2026:4.6",
+        "PAP-2026:4.3"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6309297535714575
+    },
+    {
+      "method": "BM25",
+      "q": "When is a car declared a total loss?",
+      "style": "lexical",
+      "top4": [
+        "RCG-2026:4.1",
+        "PAP-2026:6.2",
+        "PAP-2026:1.2",
+        "PAP-2026:6.3"
+      ],
+      "recall@1": 0.5,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "BM25",
+      "q": "The repair costs more than the car is worth, what happens?",
+      "style": "para",
+      "top4": [
+        "SOP-TRIAGE-2026:5.2",
+        "PAP-2026:6.3",
+        "FIG-2026:2.6",
+        "FIG-2026:2.5"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 0.0,
+      "mrr": 0.0,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "BM25",
+      "q": "Is a broken windscreen covered without deductible?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:3.1",
+        "PAP-2026:2.3",
+        "PAP-2026:6.1",
+        "PAP-2026:3.2"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6309297535714575
+    },
+    {
+      "method": "BM25",
+      "q": "Hail smashed my car during a storm, which cover pays?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:2.3",
+        "PAP-2026:6.3",
+        "PAP-2026:2.1",
+        "FIG-2026:3.1"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "BM25",
+      "q": "What claims can be fast tracked?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:3.1",
+        "SOP-TRIAGE-2026:5.2",
+        "SOP-TRIAGE-2026:2.1",
+        "FIG-2026:2.5"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@4": 0.5
+    },
+    {
+      "method": "BM25",
+      "q": "Which simple claims get paid quickly with only a light check?",
+      "style": "para",
+      "top4": [
+        "SOP-TRIAGE-2026:1.1",
+        "SOP-TRIAGE-2026:2.1",
+        "SOP-TRIAGE-2026:4.1",
+        "RCG-2026:2.5"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6309297535714575
+    },
+    {
+      "method": "BM25",
+      "q": "What happens when the photo confidence is low?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:5.2",
+        "SOP-TRIAGE-2026:4.2",
+        "FIG-2026:3.1",
+        "SOP-TRIAGE-2026:2.3"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6309297535714575
+    },
+    {
+      "method": "BM25",
+      "q": "The picture is blurry and the system is unsure what it shows.",
+      "style": "para",
+      "top4": [
+        "SOP-TRIAGE-2026:5.2",
+        "SOP-TRIAGE-2026:4.7",
+        "FIG-2026:2.7",
+        "GOV-AI-2026:2.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 0.0,
+      "mrr": 0.0,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "BM25",
+      "q": "What estimate amount requires standard review?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:4.3",
+        "SOP-TRIAGE-2026:2.2",
+        "SOP-TRIAGE-2026:5.2",
+        "RCG-2026:5.2"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "BM25",
+      "q": "Big expensive repairs need a person to approve them?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:5.3",
+        "SOP-TRIAGE-2026:5.2",
+        "SOP-TRIAGE-2026:6.2",
+        "SOP-TRIAGE-2026:4.3"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.25,
+      "ndcg@4": 0.43067655807339306
+    },
+    {
+      "method": "BM25",
+      "q": "What if the photo shows the front but the customer described rear damage?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:4.7",
+        "FIG-2026:2.7",
+        "SOP-TRIAGE-2026:4.4",
+        "SOP-TRIAGE-2026:5.2"
+      ],
+      "recall@1": 0.5,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "BM25",
+      "q": "The story and the picture do not match each other.",
+      "style": "para",
+      "top4": [
+        "PAP-2026:4.1",
+        "GOV-AI-2026:3.2",
+        "PAP-2026:5.2",
+        "PAP-2026:5.4"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 0.0,
+      "mrr": 0.0,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "BM25",
+      "q": "In what order should triage checks be applied?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:3.1",
+        "SOP-TRIAGE-2026:5.2",
+        "PAP-2026:3.2",
+        "FIG-2026:2.7"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "BM25",
+      "q": "Can the customer be told their claim is suspected of fraud?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:7.1",
+        "FIG-2026:5.1",
+        "SOP-TRIAGE-2026:5.3",
+        "FIG-2026:1.2"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.5,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.38685280723454163
+    },
+    {
+      "method": "BM25",
+      "q": "What should the letter to the claimant avoid saying about investigations?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:5.2",
+        "SOP-TRIAGE-2026:2.3",
+        "SOP-TRIAGE-2026:5.2",
+        "SOP-TRIAGE-2026:4.5"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 0.0,
+      "mrr": 0.0,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "BM25",
+      "q": "How much does a front crushed repair cost?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:6.1",
+        "RCG-2026:2.2",
+        "RCG-2026:2.4",
+        "RCG-2026:2.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6309297535714575
+    },
+    {
+      "method": "BM25",
+      "q": "Rough price to fix a smashed tail light?",
+      "style": "para",
+      "top4": [
+        "RCG-2026:2.3",
+        "RCG-2026:3.1",
+        "SOP-TRIAGE-2026:2.1",
+        "PAP-2026:1.1"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "BM25",
+      "q": "Why do sports cars cost more to repair?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:6.1",
+        "FIG-2026:2.6",
+        "SOP-TRIAGE-2026:4.3",
+        "SOP-TRIAGE-2026:4.6"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 0.0,
+      "mrr": 0.0,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "BM25",
+      "q": "Is an accident right after buying the policy a fraud indicator?",
+      "style": "lexical",
+      "top4": [
+        "FIG-2026:2.1",
+        "PAP-2026:7.2",
+        "FIG-2026:1.1",
+        "FIG-2026:2.2"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "BM25",
+      "q": "Can age or sex be used as a reason to investigate a claim?",
+      "style": "lexical",
+      "top4": [
+        "FIG-2026:4.1",
+        "GOV-AI-2026:3.1",
+        "GOV-AI-2026:3.2",
+        "FIG-2026:1.1"
+      ],
+      "recall@1": 0.5,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "BM25",
+      "q": "How big a difference in wrongful referrals between groups is acceptable?",
+      "style": "para",
+      "top4": [
+        "GOV-AI-2026:3.2",
+        "FIG-2026:2.4",
+        "FIG-2026:1.2",
+        "PAP-2026:6.1"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "BM25",
+      "q": "Can the AI assistant decline a claim by itself?",
+      "style": "para",
+      "top4": [
+        "GOV-AI-2026:4.2",
+        "GOV-AI-2026:1.1",
+        "PAP-2026:7.2",
+        "PAP-2026:7.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 0.5,
+      "mrr": 0.125,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "Does a liability-only policy pay to fix my own car?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:4.6",
+        "PAP-2026:2.1",
+        "PAP-2026:6.1",
+        "PAP-2026:1.2"
+      ],
+      "recall@1": 0.5,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "I only have the cheapest cover that protects other drivers. Will you repair my dented boot?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:6.1",
+        "RCG-2026:2.4",
+        "SOP-TRIAGE-2026:4.3",
+        "PAP-2026:4.2"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 1.0,
+      "mrr": 0.2,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "What is the deadline to report an accident?",
+      "style": "lexical",
+      "top4": [
+        "FIG-2026:2.2",
+        "SOP-TRIAGE-2026:4.5",
+        "PAP-2026:5.4",
+        "FIG-2026:2.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 1.0,
+      "mrr": 0.2,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "I waited six weeks before telling you about the crash, is that a problem?",
+      "style": "para",
+      "top4": [
+        "FIG-2026:2.2",
+        "SOP-TRIAGE-2026:4.5",
+        "FIG-2026:2.1",
+        "SOP-TRIAGE-2026:5.2"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.5,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.38685280723454163
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "When is a police report required?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:5.4",
+        "FIG-2026:2.4",
+        "SOP-TRIAGE-2026:4.5",
+        "FIG-2026:2.2"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "Somebody hit my parked car and drove off, what paperwork do I need?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:5.4",
+        "PAP-2026:5.2",
+        "FIG-2026:5.2",
+        "PAP-2026:4.4"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "How is the deductible applied to own damage claims?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:3.1",
+        "PAP-2026:6.1",
+        "PAP-2026:3.2",
+        "SOP-TRIAGE-2026:1.2"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "Will I get my excess back if the other driver was completely to blame?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:3.2",
+        "PAP-2026:4.4",
+        "PAP-2026:4.6",
+        "FIG-2026:2.2"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "When is a car declared a total loss?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:6.2",
+        "RCG-2026:4.1",
+        "FIG-2026:2.1",
+        "PAP-2026:5.1"
+      ],
+      "recall@1": 0.5,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "The repair costs more than the car is worth, what happens?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:6.2",
+        "PAP-2026:6.1",
+        "SOP-TRIAGE-2026:4.3",
+        "PAP-2026:4.2"
+      ],
+      "recall@1": 0.5,
+      "recall@4": 0.5,
+      "recall@8": 0.5,
+      "mrr": 1.0,
+      "ndcg@4": 0.6131471927654584
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "Is a broken windscreen covered without deductible?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:3.1",
+        "PAP-2026:2.3",
+        "PAP-2026:3.2",
+        "PAP-2026:6.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6309297535714575
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "Hail smashed my car during a storm, which cover pays?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:2.2",
+        "PAP-2026:2.3",
+        "PAP-2026:4.5",
+        "PAP-2026:4.6"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6309297535714575
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "What claims can be fast tracked?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:2.1",
+        "FIG-2026:2.2",
+        "FIG-2026:1.1",
+        "SOP-TRIAGE-2026:6.2"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "Which simple claims get paid quickly with only a light check?",
+      "style": "para",
+      "top4": [
+        "SOP-TRIAGE-2026:2.1",
+        "SOP-TRIAGE-2026:3.1",
+        "FIG-2026:2.2",
+        "FIG-2026:1.1"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "What happens when the photo confidence is low?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:4.2",
+        "SOP-TRIAGE-2026:4.4",
+        "SOP-TRIAGE-2026:4.7",
+        "PAP-2026:5.2"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "The picture is blurry and the system is unsure what it shows.",
+      "style": "para",
+      "top4": [
+        "FIG-2026:2.7",
+        "SOP-TRIAGE-2026:4.7",
+        "PAP-2026:5.2",
+        "SOP-TRIAGE-2026:4.4"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.5,
+      "recall@8": 1.0,
+      "mrr": 0.3333333333333333,
+      "ndcg@4": 0.3065735963827292
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "What estimate amount requires standard review?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:4.3",
+        "SOP-TRIAGE-2026:2.2",
+        "SOP-TRIAGE-2026:6.1",
+        "SOP-TRIAGE-2026:4.5"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "Big expensive repairs need a person to approve them?",
+      "style": "para",
+      "top4": [
+        "RCG-2026:5.2",
+        "SOP-TRIAGE-2026:4.3",
+        "PAP-2026:6.1",
+        "PAP-2026:5.3"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6309297535714575
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "What if the photo shows the front but the customer described rear damage?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:4.7",
+        "PAP-2026:5.2",
+        "SOP-TRIAGE-2026:4.4",
+        "FIG-2026:2.7"
+      ],
+      "recall@1": 0.5,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 0.8772153153380493
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "The story and the picture do not match each other.",
+      "style": "para",
+      "top4": [
+        "SOP-TRIAGE-2026:4.7",
+        "FIG-2026:2.7",
+        "SOP-TRIAGE-2026:4.4",
+        "PAP-2026:7.1"
+      ],
+      "recall@1": 0.5,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "In what order should triage checks be applied?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:3.1",
+        "SOP-TRIAGE-2026:6.1",
+        "PAP-2026:5.3",
+        "FIG-2026:5.2"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "Can the customer be told their claim is suspected of fraud?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:7.1",
+        "SOP-TRIAGE-2026:4.8",
+        "FIG-2026:1.1",
+        "SOP-TRIAGE-2026:3.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 0.0,
+      "mrr": 0.0,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "What should the letter to the claimant avoid saying about investigations?",
+      "style": "para",
+      "top4": [
+        "FIG-2026:1.1",
+        "PAP-2026:7.1",
+        "SOP-TRIAGE-2026:3.1",
+        "PAP-2026:5.2"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 0.0,
+      "mrr": 0.0,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "How much does a front crushed repair cost?",
+      "style": "lexical",
+      "top4": [
+        "RCG-2026:2.4",
+        "RCG-2026:2.2",
+        "SOP-TRIAGE-2026:4.3",
+        "RCG-2026:2.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6309297535714575
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "Rough price to fix a smashed tail light?",
+      "style": "para",
+      "top4": [
+        "RCG-2026:2.3",
+        "RCG-2026:2.1",
+        "RCG-2026:2.4",
+        "SOP-TRIAGE-2026:4.3"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "Why do sports cars cost more to repair?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:6.2",
+        "PAP-2026:6.1",
+        "SOP-TRIAGE-2026:4.3",
+        "PAP-2026:1.2"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 1.0,
+      "mrr": 0.2,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "Is an accident right after buying the policy a fraud indicator?",
+      "style": "lexical",
+      "top4": [
+        "FIG-2026:2.1",
+        "PAP-2026:7.1",
+        "PAP-2026:4.1",
+        "SOP-TRIAGE-2026:4.8"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "Can age or sex be used as a reason to investigate a claim?",
+      "style": "lexical",
+      "top4": [
+        "GOV-AI-2026:3.2",
+        "GOV-AI-2026:3.1",
+        "PAP-2026:7.1",
+        "FIG-2026:2.2"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.5,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.38685280723454163
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "How big a difference in wrongful referrals between groups is acceptable?",
+      "style": "para",
+      "top4": [
+        "FIG-2026:3.1",
+        "SOP-TRIAGE-2026:4.8",
+        "SOP-TRIAGE-2026:4.6",
+        "SOP-TRIAGE-2026:2.3"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 1.0,
+      "mrr": 0.2,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "Dense (MiniLM)",
+      "q": "Can the AI assistant decline a claim by itself?",
+      "style": "para",
+      "top4": [
+        "GOV-AI-2026:1.1",
+        "PAP-2026:7.1",
+        "GOV-AI-2026:4.2",
+        "SOP-TRIAGE-2026:1.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 0.5,
+      "mrr": 0.2,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "Does a liability-only policy pay to fix my own car?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:4.6",
+        "PAP-2026:6.1",
+        "PAP-2026:2.1",
+        "PAP-2026:6.3"
+      ],
+      "recall@1": 0.5,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 0.9197207891481876
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "I only have the cheapest cover that protects other drivers. Will you repair my dented boot?",
+      "style": "para",
+      "top4": [
+        "RCG-2026:2.4",
+        "PAP-2026:4.6",
+        "PAP-2026:2.1",
+        "PAP-2026:6.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6934264036172708
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "What is the deadline to report an accident?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:5.4",
+        "FIG-2026:2.2",
+        "FIG-2026:2.1",
+        "SOP-TRIAGE-2026:5.2"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 1.0,
+      "mrr": 0.16666666666666666,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "I waited six weeks before telling you about the crash, is that a problem?",
+      "style": "para",
+      "top4": [
+        "SOP-TRIAGE-2026:4.5",
+        "PAP-2026:5.3",
+        "PAP-2026:4.4",
+        "PAP-2026:5.2"
+      ],
+      "recall@1": 0.5,
+      "recall@4": 0.5,
+      "recall@8": 0.5,
+      "mrr": 1.0,
+      "ndcg@4": 0.6131471927654584
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "When is a police report required?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:5.4",
+        "FIG-2026:2.4",
+        "SOP-TRIAGE-2026:5.2",
+        "PAP-2026:5.1"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "Somebody hit my parked car and drove off, what paperwork do I need?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:5.4",
+        "PAP-2026:5.2",
+        "SOP-TRIAGE-2026:5.2",
+        "PAP-2026:4.1"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "How is the deductible applied to own damage claims?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:6.1",
+        "PAP-2026:3.1",
+        "PAP-2026:3.2",
+        "SOP-TRIAGE-2026:1.2"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6309297535714575
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "Will I get my excess back if the other driver was completely to blame?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:3.2",
+        "PAP-2026:4.4",
+        "PAP-2026:4.6",
+        "PAP-2026:4.3"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "When is a car declared a total loss?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:6.2",
+        "RCG-2026:4.1",
+        "PAP-2026:1.2",
+        "PAP-2026:5.1"
+      ],
+      "recall@1": 0.5,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "The repair costs more than the car is worth, what happens?",
+      "style": "para",
+      "top4": [
+        "SOP-TRIAGE-2026:4.3",
+        "PAP-2026:6.3",
+        "PAP-2026:6.1",
+        "PAP-2026:6.2"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.5,
+      "recall@8": 0.5,
+      "mrr": 0.25,
+      "ndcg@4": 0.2640681225725909
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "Is a broken windscreen covered without deductible?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:3.1",
+        "PAP-2026:2.3",
+        "PAP-2026:3.2",
+        "PAP-2026:6.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6309297535714575
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "Hail smashed my car during a storm, which cover pays?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:2.3",
+        "PAP-2026:2.2",
+        "PAP-2026:2.1",
+        "PAP-2026:6.3"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "What claims can be fast tracked?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:2.1",
+        "SOP-TRIAGE-2026:3.1",
+        "FIG-2026:2.2",
+        "FIG-2026:2.5"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "Which simple claims get paid quickly with only a light check?",
+      "style": "para",
+      "top4": [
+        "SOP-TRIAGE-2026:2.1",
+        "SOP-TRIAGE-2026:1.1",
+        "FIG-2026:1.1",
+        "SOP-TRIAGE-2026:4.1"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "What happens when the photo confidence is low?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:4.2",
+        "SOP-TRIAGE-2026:4.7",
+        "SOP-TRIAGE-2026:4.4",
+        "FIG-2026:3.1"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "The picture is blurry and the system is unsure what it shows.",
+      "style": "para",
+      "top4": [
+        "FIG-2026:2.7",
+        "SOP-TRIAGE-2026:4.7",
+        "SOP-TRIAGE-2026:5.2",
+        "SOP-TRIAGE-2026:4.4"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 0.5,
+      "mrr": 0.2,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "What estimate amount requires standard review?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:4.3",
+        "SOP-TRIAGE-2026:2.2",
+        "SOP-TRIAGE-2026:4.5",
+        "SOP-TRIAGE-2026:4.2"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "Big expensive repairs need a person to approve them?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:5.3",
+        "SOP-TRIAGE-2026:4.3",
+        "PAP-2026:6.1",
+        "SOP-TRIAGE-2026:5.2"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6309297535714575
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "What if the photo shows the front but the customer described rear damage?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:4.7",
+        "FIG-2026:2.7",
+        "SOP-TRIAGE-2026:4.4",
+        "RCG-2026:2.4"
+      ],
+      "recall@1": 0.5,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "The story and the picture do not match each other.",
+      "style": "para",
+      "top4": [
+        "PAP-2026:5.2",
+        "PAP-2026:4.2",
+        "GOV-AI-2026:3.2",
+        "PAP-2026:4.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 0.0,
+      "mrr": 0.1111111111111111,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "In what order should triage checks be applied?",
+      "style": "lexical",
+      "top4": [
+        "SOP-TRIAGE-2026:3.1",
+        "PAP-2026:5.2",
+        "SOP-TRIAGE-2026:2.3",
+        "SOP-TRIAGE-2026:5.2"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "Can the customer be told their claim is suspected of fraud?",
+      "style": "lexical",
+      "top4": [
+        "PAP-2026:7.1",
+        "FIG-2026:2.2",
+        "SOP-TRIAGE-2026:2.1",
+        "SOP-TRIAGE-2026:4.6"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 0.5,
+      "mrr": 0.2,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "What should the letter to the claimant avoid saying about investigations?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:5.2",
+        "FIG-2026:1.1",
+        "PAP-2026:7.1",
+        "SOP-TRIAGE-2026:2.3"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 0.0,
+      "mrr": 0.0,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "How much does a front crushed repair cost?",
+      "style": "lexical",
+      "top4": [
+        "RCG-2026:2.4",
+        "RCG-2026:2.2",
+        "PAP-2026:6.1",
+        "RCG-2026:2.1"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6309297535714575
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "Rough price to fix a smashed tail light?",
+      "style": "para",
+      "top4": [
+        "RCG-2026:2.3",
+        "RCG-2026:3.1",
+        "PAP-2026:4.2",
+        "SOP-TRIAGE-2026:2.1"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "Why do sports cars cost more to repair?",
+      "style": "para",
+      "top4": [
+        "PAP-2026:6.1",
+        "SOP-TRIAGE-2026:4.3",
+        "PAP-2026:6.2",
+        "PAP-2026:6.3"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 0.0,
+      "mrr": 0.0,
+      "ndcg@4": 0.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "Is an accident right after buying the policy a fraud indicator?",
+      "style": "lexical",
+      "top4": [
+        "FIG-2026:2.1",
+        "PAP-2026:7.1",
+        "SOP-TRIAGE-2026:4.8",
+        "FIG-2026:2.2"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "Can age or sex be used as a reason to investigate a claim?",
+      "style": "lexical",
+      "top4": [
+        "GOV-AI-2026:3.2",
+        "GOV-AI-2026:3.1",
+        "FIG-2026:4.1",
+        "FIG-2026:2.2"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 0.5,
+      "ndcg@4": 0.6934264036172708
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "How big a difference in wrongful referrals between groups is acceptable?",
+      "style": "para",
+      "top4": [
+        "GOV-AI-2026:3.2",
+        "SOP-TRIAGE-2026:2.3",
+        "PAP-2026:7.2",
+        "PAP-2026:7.1"
+      ],
+      "recall@1": 1.0,
+      "recall@4": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0,
+      "ndcg@4": 1.0
+    },
+    {
+      "method": "Hybrid (RRF)",
+      "q": "Can the AI assistant decline a claim by itself?",
+      "style": "para",
+      "top4": [
+        "GOV-AI-2026:1.1",
+        "GOV-AI-2026:4.2",
+        "PAP-2026:7.1",
+        "PAP-2026:7.2"
+      ],
+      "recall@1": 0.0,
+      "recall@4": 0.0,
+      "recall@8": 1.0,
+      "mrr": 0.2,
+      "ndcg@4": 0.0
+    }
+  ],
+  "gate_min_recall_at_4": 0.7,
+  "passes_gate": true
+}

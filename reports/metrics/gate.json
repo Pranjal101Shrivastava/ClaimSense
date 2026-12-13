@@ -1,0 +1,30 @@
+{
+  "claimsense-damage-classifier": {
+    "metric": "test_macro_f1",
+    "candidate": 0.8451918813447638,
+    "floor": 0.75,
+    "champion": null,
+    "champion_version": null,
+    "promoted": true,
+    "new_version": 1
+  },
+  "claimsense-fraud-model": {
+    "metric": "test_pr_auc",
+    "candidate": 0.24483002875053123,
+    "floor": 0.2,
+    "champion": null,
+    "champion_version": null,
+    "promoted": true,
+    "new_version": 1
+  },
+  "rag_eval": {
+    "value": 0.7333333333333333,
+    "floor": 0.7,
+    "passed": true
+  },
+  "agent_eval_offline": {
+    "value": 0.9166666666666666,
+    "floor": 0.8,
+    "passed": true
+  }
+}

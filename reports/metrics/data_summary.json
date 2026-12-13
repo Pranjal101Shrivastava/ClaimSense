@@ -1,0 +1,52 @@
+{
+  "images": {
+    "n_images": 2300,
+    "near_duplicate_images_grouped": 172,
+    "duplicate_groups": 83,
+    "split_counts": {
+      "train": 1642,
+      "val": 329,
+      "test": 329
+    },
+    "class_by_split": {
+      "test": {
+        "F_Breakage": 71,
+        "F_Crushed": 57,
+        "F_Normal": 72,
+        "R_Breakage": 43,
+        "R_Crushed": 43,
+        "R_Normal": 43
+      },
+      "train": {
+        "F_Breakage": 357,
+        "F_Crushed": 286,
+        "F_Normal": 357,
+        "R_Breakage": 214,
+        "R_Crushed": 214,
+        "R_Normal": 214
+      },
+      "val": {
+        "F_Breakage": 72,
+        "F_Crushed": 57,
+        "F_Normal": 71,
+        "R_Breakage": 43,
+        "R_Crushed": 43,
+        "R_Normal": 43
+      }
+    }
+  },
+  "claims": {
+    "n_raw": 15420,
+    "n_clean": 15419,
+    "rows": {
+      "train": 9251,
+      "val": 3084,
+      "test": 3084
+    },
+    "fraud_rate": {
+      "train": 0.059777321370662634,
+      "val": 0.05998702983138781,
+      "test": 0.05998702983138781
+    }
+  }
+}

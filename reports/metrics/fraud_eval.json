@@ -1,0 +1,47 @@
+{
+  "n_test": 3084,
+  "n_fraud": 185,
+  "prevalence": 0.05998702983138781,
+  "test_pr_auc": 0.24483002875053123,
+  "test_roc_auc": 0.8533016976963166,
+  "test_pr_auc_raw": 0.270339533152306,
+  "isolation_forest_pr_auc": 0.06457066926406767,
+  "isolation_forest_roc_auc": 0.5202520906556781,
+  "threshold": 0.05728033472803346,
+  "recall_at_threshold": 0.918918918918919,
+  "precision_at_threshold": 0.14977973568281938,
+  "f1_at_threshold": 0.25757575757575757,
+  "referral_rate": 0.36802853437094685,
+  "confusion": {
+    "tn": 1934,
+    "fp": 965,
+    "fn": 15,
+    "tp": 170
+  },
+  "brier_raw": 0.052634295536661845,
+  "brier_calibrated": 0.04921864061133377,
+  "ece_raw": 0.05109831822823642,
+  "ece_calibrated": 0.003987882768846607,
+  "ks_statistic": 0.5860455142966354,
+  "expected_cost": {
+    "investigate none": 925000,
+    "investigate all": 869700,
+    "ClaimSense @ 0.5": 905000,
+    "ClaimSense @ cost-optimal": 364500
+  },
+  "savings_vs_investigate_none": 560500,
+  "gate_min_pr_auc": 0.2,
+  "passes_gate": true,
+  "top_features": [
+    "Fault",
+    "BasePolicy",
+    "holder_at_fault",
+    "month_num",
+    "claim_delay_weeks",
+    "PolicyType",
+    "Make",
+    "Year",
+    "Age",
+    "NumberOfSuppliments"
+  ]
+}

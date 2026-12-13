@@ -1,0 +1,13 @@
+{
+  "backbone": "convnext_tiny.fb_in22k_ft_in1k",
+  "classes": [
+    "F_Breakage",
+    "F_Crushed",
+    "F_Normal",
+    "R_Breakage",
+    "R_Crushed",
+    "R_Normal"
+  ],
+  "best_val_macro_f1": 0.8613282474096584,
+  "tag": "ft_convnext"
+}

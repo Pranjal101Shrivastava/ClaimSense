@@ -12,7 +12,7 @@ on:
         default: "Pranjal Shrivastava, Pratham Rajesh, Venkata Rama Gowri Preetam Gunisetty"
       app_url:
         description: "Live demo URL"
-        default: "(Streamlit Community Cloud link added after deployment)"
+        default: "https://claimsense-insuranceclaim-aiassistant.streamlit.app"
 permissions:
   contents: write
 jobs:
@@ -31,7 +31,7 @@ jobs:
       - name: Build report and deck
         env:
           TEAM: ${{ inputs.team || 'Pranjal Shrivastava, Pratham Rajesh, Venkata Rama Gowri Preetam Gunisetty' }}
-          APP_URL: ${{ inputs.app_url || '(Streamlit Community Cloud link added after deployment)' }}
+          APP_URL: ${{ inputs.app_url || 'https://claimsense-insuranceclaim-aiassistant.streamlit.app' }}
         run: |
           python report/build_report.py --team "$TEAM" --app "$APP_URL"
           python presentation/build_deck.py --team "$TEAM"
@@ -42,4 +42,4 @@ jobs:
           git add report/report.md report/ClaimSense_Report.pdf report/ClaimSense_Report.docx presentation/ClaimSense.pptx \
             reports/figures/architecture.png docs/mlops/results_snapshot.md README.md
           git commit -m "Build report and deck from latest metrics [skip ci]" || echo "nothing to commit"
-          git pull --rebase origin main && git push
+          git pull --rebase --autostash origin main && git push

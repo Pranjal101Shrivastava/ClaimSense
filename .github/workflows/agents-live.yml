@@ -41,4 +41,4 @@ jobs:
           git add reports/metrics/agent_eval_live.json reports/metrics/agent_eval_live.csv \
             reports/figures/agent_eval_live_summary.png reports/figures/agent_eval_live_route_confusion.png
           git commit -m "Live agent evaluation (Gemini) [skip ci]" || echo "nothing to commit"
-          git pull --rebase origin main && git push
+          git pull --rebase --autostash origin main && git push

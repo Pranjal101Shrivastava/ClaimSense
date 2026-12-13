@@ -9,7 +9,7 @@
 | Deliverable | Link |
 |---|---|
 | Executable notebook (Colab, GPU) | [`notebooks/ClaimSense_End_to_End.ipynb`](notebooks/ClaimSense_End_to_End.ipynb) |
-| Live demo (Streamlit) | _Streamlit Community Cloud link - added after deployment_ |
+| Live demo (Streamlit) | [https://claimsense-insuranceclaim-aiassistant.streamlit.app](https://claimsense-insuranceclaim-aiassistant.streamlit.app) |
 | Report (PDF / Word) | [`report/`](report/) |
 | Slide deck | [`presentation/`](presentation/) |
 | Demo video (15 min) | _link added after recording_ |

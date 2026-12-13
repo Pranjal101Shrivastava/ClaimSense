@@ -10,7 +10,8 @@ def main():
     cands = {}
     for tag in params()["vision"]["finetune_candidates"]:
         f = METRICS / f"vision_train_{tag}.json"
-        if f.exists():
+        # only candidates trained here: committed metrics from an earlier run can outlive their weights
+        if f.exists() and (MODELS / f"damage_classifier_{tag}.pt").exists():
             m = read_json(f)
             cands[tag] = {"backbone": m["backbone"], "best_val_macro_f1": m["best_val_macro_f1"],
                           "epochs_run": m["epochs_run"], "best_epoch": m["best_epoch"]}

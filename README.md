@@ -89,7 +89,7 @@ streamlit run app/streamlit_app.py
 **Gemini (optional).** Create a free key at <https://aistudio.google.com/apikey> in a project **without billing**,
 so it can only use the free tier. Put it in Colab Secrets / a `.env` file (`GEMINI_API_KEY=...`, never committed) /
 the repository secret `GEMINI_API_KEY`. Without a key every agent uses its rule-based fallback. When a free quota
-runs out the code switches to the next model (`gemini-2.5-flash -> gemini-2.5-flash-lite -> gemma-3-27b-it`) and then
+runs out the code switches to the next model (`gemini-3.5-flash-lite -> gemini-2.5-flash -> gemini-2.5-flash-lite -> gemma-3-27b-it`, plus any Flash model the key is offered if those are retired) and then
 to the fallbacks - it never incurs charges.
 
 ## Repository map

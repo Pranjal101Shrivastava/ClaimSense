@@ -96,6 +96,27 @@ class LLM:
         return "offline" if (self.offline and not getattr(self, "_started_live", False)) else (
             "live" if not self.offline else "live-degraded")
 
+    def _discover(self):
+        """Once per run: ask the API which models this key may use and append Flash-family ones.
+
+        Google retires model names and some are not offered to new keys, so a fixed list goes stale."""
+        if getattr(self, "_discovered", False) or self.client is None:
+            return
+        self._discovered = True
+        try:
+            names = [m.name.removeprefix("models/") for m in self.client.models.list()
+                     if "generateContent" in (getattr(m, "supported_actions", None) or ["generateContent"])]
+        except Exception as e:  # noqa: BLE001
+            print("model discovery failed:", str(e)[:120])
+            return
+        flash = [n for n in names if "flash" in n and not any(t in n for t in ("tts", "image", "audio", "live",
+                                                                               "embedding", "preview"))]
+        flash.sort(key=lambda n: ("lite" not in n, n), reverse=False)  # lite models have the largest free quota
+        new = [n for n in flash if n not in self.models]
+        self.models.extend(new)
+        if new:
+            print("Gemini models available to this key, added to the fallback chain:", new[:5])
+
     def _wait(self):
         with self._lock:
             gap = time.time() - self._last
@@ -123,7 +144,7 @@ class LLM:
             cfg.update(response_mime_type="application/json", response_schema=schema)
         elif schema:  # Gemma on the Gemini API has no constrained decoding: ask for JSON explicitly
             prompt += "\n\nReturn ONLY one JSON object matching this schema, no prose:\n" + json.dumps(schema)
-        if model.startswith("gemini-2.5-flash"):
+        if model.startswith("gemini-2.5-flash"):  # 2.5 accepts a zero thinking budget
             cfg["thinking_config"] = types.ThinkingConfig(thinking_budget=0)  # lower latency and token use
         contents.append(prompt)
         resp = self.client.models.generate_content(model=model, contents=contents,
@@ -172,7 +193,8 @@ class LLM:
                         telemetry.add(CallRecord(telemetry.run_id, agent, "rule-based", "fallback", 0.0, error=last_err))
                         return {**fallback(), "_degraded": True}
                     if code == 404 or "not found" in msg.lower():
-                        self.exhausted.add(model)
+                        self.exhausted.add(model)  # retired or not offered to this key
+                        self._discover()  # appends currently offered models; the loop picks them up
                         break
                     if code == 429:
                         if "PerDay" in msg or "per day" in msg.lower() or attempt == 2:

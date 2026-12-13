@@ -18,7 +18,7 @@ adjuster -> judge -> (one revision) -> end. See `agents/graph.py`.
 retrieved ids; customer messages are checked for fraud language; protected attributes are excluded from
 indicators; temperature 0.2 and JSON-schema constrained outputs.
 
-**Models and cost.** Gemini API free tier: `gemini-2.5-flash`, then `gemini-2.5-flash-lite`, then `gemma-3-27b-it`
+**Models and cost.** Gemini API free tier: `gemini-3.5-flash-lite`, then `gemini-2.5-flash`, `gemini-2.5-flash-lite` and `gemma-3-27b-it` (retired names are skipped and currently offered Flash models discovered automatically)
 on quota exhaustion; client-side limit of 8 requests/min; responses cached on disk so re-runs cost no quota.
 
 **Automatic evaluation** (`evaluation/agent_eval.py`). 24 golden scenarios (8 types x 3 test photos) with expected

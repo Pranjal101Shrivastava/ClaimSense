@@ -52,6 +52,21 @@ flowchart LR
 
 ## Results
 
+<!-- RESULTS:START -->
+| component | model | metric | value |
+|---|---|---|---|
+| Damage classifier | convnext_tiny.fb_in22k_ft_in1k | test macro-F1 | 0.845 |
+| Damage classifier |  | front/rear accuracy | 1.000 |
+| Damage classifier |  | ECE | 0.075 |
+| Fraud model | LightGBM + Optuna + isotonic | test PR-AUC (no-skill 0.060) | 0.245 |
+| Fraud model |  | recall / precision @ cost threshold | 0.919 / 0.150 |
+| Fraud model |  | expected cost vs pay-all (test) | $364,500 vs $925,000 |
+| Retrieval | hybrid BM25 + MiniLM (RRF) | Recall@4 / MRR | 0.733 / 0.671 |
+| Agents | offline: rule-based | route accuracy | 0.917 |
+| Agents |  | judge mean (1-5) / pass rate | 4.20 / 1.00 |
+| Fairness |  | FPR gap sex / age (pp) | 3.9 / 18.1 |
+<!-- RESULTS:END -->
+
 Numbers are regenerated from `reports/metrics/*.json` by `report/build_report.py`; see the
 [results snapshot](docs/mlops/results_snapshot.md) after the first training run.
 

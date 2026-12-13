@@ -1,0 +1,63 @@
+{
+  "mode": "live",
+  "models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.5-flash-lite"
+  ],
+  "n_scenarios": 8,
+  "route_accuracy": 0.75,
+  "route_accuracy_by_kind": {
+    "fast_track_front_breakage": 0.0,
+    "fast_track_rear_breakage": 0.0,
+    "liability_only": 1.0,
+    "no_damage_photo": 1.0,
+    "photo_mismatch": 1.0,
+    "red_flags": 1.0,
+    "standard_front_crushed": 1.0,
+    "standard_rear_crushed": 1.0
+  },
+  "judge_overall_mean": 4.925,
+  "judge_pass_rate": 1.0,
+  "judge_mean": {
+    "groundedness": 4.75,
+    "policy_compliance": 5.0,
+    "citation_quality": 4.875,
+    "completeness": 5.0,
+    "customer_tone": 5.0
+  },
+  "deterministic_checks_pass_rate": {
+    "route_matches_sop": 1.0,
+    "citations_valid": 1.0,
+    "no_fraud_language_to_customer": 1.0,
+    "rationale_min_points": 1.0
+  },
+  "revision_rate": 0.125,
+  "cnn_accuracy_on_scenarios": 0.5,
+  "intake_photo_location_accuracy": 1.0,
+  "coverage_agreement_with_rule": 1.0,
+  "latency_s_mean": 40.86375,
+  "latency_s_p95": 84.29799999999997,
+  "llm_calls_mean": 4.5,
+  "tokens_per_claim_mean": 4316.625,
+  "fallback_rate": 0.0,
+  "misses": [
+    {
+      "id": "fast_track_front_breakage_1",
+      "expected": "FAST_TRACK",
+      "predicted": "STANDARD_REVIEW",
+      "rule": "photo confidence 0.67 < 0.7; estimate $5,000 >= $3,500",
+      "true_label": "F_Breakage",
+      "cnn_label": "F_Crushed"
+    },
+    {
+      "id": "fast_track_rear_breakage_1",
+      "expected": "FAST_TRACK",
+      "predicted": "STANDARD_REVIEW",
+      "rule": "photo confidence 0.48 < 0.7",
+      "true_label": "R_Breakage",
+      "cnn_label": "R_Breakage"
+    }
+  ],
+  "gate_min_route_accuracy": 0.8,
+  "passes_gate": false
+}

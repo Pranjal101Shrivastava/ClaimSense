@@ -4,7 +4,7 @@
 [![ci](https://github.com/Pranjal101Shrivastava/ClaimSense/actions/workflows/ci.yml/badge.svg)](https://github.com/Pranjal101Shrivastava/ClaimSense/actions/workflows/ci.yml)
 [![train](https://github.com/Pranjal101Shrivastava/ClaimSense/actions/workflows/train.yml/badge.svg)](https://github.com/Pranjal101Shrivastava/ClaimSense/actions/workflows/train.yml)
 
-**Team:** _Member A · Member B · Member C_ (course final project, group of 3)
+**Team:** Pranjal Shrivastava · Pratham Rajesh · Venkata Rama Gowri Preetam Gunisetty (course final project, group of 3)
 
 | Deliverable | Link |
 |---|---|

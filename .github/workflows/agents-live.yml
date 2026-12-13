@@ -1,0 +1,44 @@
+# Live agent evaluation with Gemini (free tier) using the models already committed by the train workflow.
+# Needs the GEMINI_API_KEY repository secret. Rebuilds the data splits (same seed -> same test photos), runs
+# params.agents.live_eval_scenarios scenarios, refuses to commit if no Gemini call succeeded, then commits.
+name: agents-live
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: train, cancel-in-progress: false}
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env: {CLAIMSENSE_DEVICE: cpu, MLFLOW_DISABLE_AGENT_HINT: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - name: Install
+        run: |
+          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt && pip install -e .
+      - name: Rebuild data splits
+        run: python -m claimsense.pipeline --to prepare
+      - name: Live agent evaluation
+        env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", CLAIMSENSE_OFFLINE: "0"}
+        run: |
+          test -n "$GEMINI_API_KEY" || { echo "GEMINI_API_KEY repository secret is not set"; exit 1; }
+          python -m claimsense.evaluation.agent_eval
+          python - <<'PY'
+          import json
+          s = json.load(open("reports/metrics/agent_eval_live.json"))
+          models = [m for m in s["models"] if m != "rule-based"]
+          print("models used:", s["models"])
+          assert models, "no Gemini call succeeded - not committing a rule-based run labelled live"
+          PY
+      - name: Commit
+        run: |
+          git config user.name "claimsense-agents"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add reports/metrics/agent_eval_live.json reports/metrics/agent_eval_live.csv \
+            reports/figures/agent_eval_live_summary.png reports/figures/agent_eval_live_route_confusion.png
+          git commit -m "Live agent evaluation (Gemini) [skip ci]" || echo "nothing to commit"
+          git pull --rebase origin main && git push

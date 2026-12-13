@@ -281,7 +281,7 @@ def build(team: str, repo: str):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--team", default="Member A, Member B, Member C")
+    ap.add_argument("--team", default="Pranjal Shrivastava, Pratham Rajesh, Venkata Rama Gowri Preetam Gunisetty")
     ap.add_argument("--repo", default="github.com/Pranjal101Shrivastava/ClaimSense")
     a = ap.parse_args()
     build(a.team, a.repo)

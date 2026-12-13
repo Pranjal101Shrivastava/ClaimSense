@@ -272,7 +272,7 @@ def build(team: str, repo: str, app: str, render: bool = True):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--team", default="Member A, Member B, Member C")
+    ap.add_argument("--team", default="Pranjal Shrivastava, Pratham Rajesh, Venkata Rama Gowri Preetam Gunisetty")
     ap.add_argument("--repo", default="https://github.com/Pranjal101Shrivastava/ClaimSense")
     ap.add_argument("--app", default="(Hugging Face Space link added after deployment)")
     ap.add_argument("--no-render", action="store_true")

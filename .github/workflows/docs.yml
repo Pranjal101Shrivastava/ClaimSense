@@ -3,13 +3,13 @@
 name: docs
 on:
   workflow_run:
-    workflows: [train]
+    workflows: [train, agents-live]
     types: [completed]
   workflow_dispatch:
     inputs:
       team:
         description: "Team member names, comma separated"
-        default: "Member A, Member B, Member C"
+        default: "Pranjal Shrivastava, Pratham Rajesh, Venkata Rama Gowri Preetam Gunisetty"
       app_url:
         description: "Live demo URL"
         default: "(Hugging Face Space link added after deployment)"
@@ -30,7 +30,7 @@ jobs:
           pip install matplotlib pandas joblib numpy python-pptx pillow pyyaml python-dotenv
       - name: Build report and deck
         env:
-          TEAM: ${{ inputs.team || 'Member A, Member B, Member C' }}
+          TEAM: ${{ inputs.team || 'Pranjal Shrivastava, Pratham Rajesh, Venkata Rama Gowri Preetam Gunisetty' }}
           APP_URL: ${{ inputs.app_url || '(Hugging Face Space link added after deployment)' }}
         run: |
           python report/build_report.py --team "$TEAM" --app "$APP_URL"

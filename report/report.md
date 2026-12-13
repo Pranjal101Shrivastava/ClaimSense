@@ -18,8 +18,8 @@ held-out data the damage classifier reaches a macro-F1 of 0.845 (front/rear accu
 1.000); the fraud model reaches a PR-AUC of 0.245 against a no-skill rate of
 0.060, catching 92% of fraud and cutting expected cost by
 61% relative to paying every claim. Hybrid retrieval achieves Recall@4 of 0.73 on a
-30-question golden set, and the full agent pipeline routes 92% of 24 golden
-scenarios correctly with a mean judge score of 4.20/5. The project is packaged as a
+30-question golden set, and the full agent pipeline routes 75% of 8 golden
+scenarios correctly with a mean judge score of 4.92/5. The project is packaged as a
 reproducible MLOps pipeline (DVC, MLflow, TensorBoard, a promotion gate, CI/CD, drift monitoring) running entirely on
 free infrastructure, and deployed as a Streamlit application. A fairness audit of investigation referrals is
 reported, including the gaps that exceed our governance limit.
@@ -163,7 +163,7 @@ records parameters, metrics, figures and models and hosts a Model Registry with 
 records training curves, learning rates, per-epoch confusion matrices and augmented batches. A promotion gate
 registers a candidate only if it clears absolute floors and is not worse than the champion. GitHub Actions run CI
 (lint, unit tests, a full quick-mode pipeline run, a retrieval floor and an end-to-end agent test), continuous training
-on a free CPU runner that commits the new artifacts, and deployment of the Docker image to Hugging Face Spaces; the
+on a free CPU runner that commits the new artifacts, and deployment of the app to Streamlit Community Cloud (which redeploys on every push) with a Docker image for other hosts; the
 Colab notebook re-runs the same pipeline on a free GPU. Monitoring computes per-feature population stability indices,
 a prediction-drift PSI and the referral rate, with a retraining trigger. Every LLM call is logged with agent, model,
 latency, tokens and status. An AWS mapping (SageMaker Pipelines, Model Registry, Bedrock) is provided but not run.
@@ -284,34 +284,34 @@ retraining triggered: True.
 
 We evaluate the full workflow on golden scenarios of eight types: fast-track breakage (front, rear), crushed damage
 requiring standard review (front, rear), no visible damage, a liability-only policy, a photo contradicting the story,
-and several fraud indicators. Each uses a held-out test photo. In the **offline rule-based** run (rule-based; 24 scenarios) route accuracy is 92%, the judge's mean score is 4.20/5 with a pass rate of 100%, 0% of drafts were revised after judge feedback, and a claim takes 0.2 s on average (p95 0.2 s) with 4.2 LLM calls and 0 tokens. The photo model was right on 62% of scenario photos. The live Gemini run is reported in the repository once executed with a key.
+and several fraud indicators. Each uses a held-out test photo. In the **live Gemini** run (gemini-3.1-flash-lite, gemini-3.5-flash-lite; 8 scenarios) route accuracy is 75%, the judge's mean score is 4.92/5 with a pass rate of 100%, 12% of drafts were revised after judge feedback, and a claim takes 40.9 s on average (p95 84.3 s) with 4.5 LLM calls and 4,317 tokens; the intake LLM identified front vs rear from the photo alone in 100% of cases and the coverage agent agreed with the coverage rule in 100%. The photo model was right on 50% of scenario photos. In the **offline rule-based** run (rule-based; 24 scenarios) route accuracy is 92%, the judge's mean score is 4.20/5 with a pass rate of 100%, 0% of drafts were revised after judge feedback, and a claim takes 0.2 s on average (p95 0.2 s) with 4.2 LLM calls and 0 tokens. The photo model was right on 62% of scenario photos.
 
 Table: Agent route accuracy by scenario type.
 
-| scenario type | offline |
-|---|---|
-| fast track front breakage | 67% |
-| fast track rear breakage | 67% |
-| liability only | 100% |
-| no damage photo | 100% |
-| photo mismatch | 100% |
-| red flags | 100% |
-| standard front crushed | 100% |
-| standard rear crushed | 100% |
+| scenario type | live | offline |
+|---|---|---|
+| fast track front breakage | 0% | 67% |
+| fast track rear breakage | 0% | 67% |
+| liability only | 100% | 100% |
+| no damage photo | 100% | 100% |
+| photo mismatch | 100% | 100% |
+| red flags | 100% | 100% |
+| standard front crushed | 100% | 100% |
+| standard rear crushed | 100% | 100% |
 
 Table: LLM-as-judge scores (1-5) and deterministic check pass rates.
 
-| dimension | offline |
-|---|---|
-| groundedness | 4.00 |
-| policy compliance | 5.00 |
-| citation quality | 4.00 |
-| completeness | 4.00 |
-| customer tone | 4.00 |
-| check: route matches sop | 100% |
-| check: citations valid | 100% |
-| check: no fraud language to customer | 100% |
-| check: rationale min points | 100% |
+| dimension | live | offline |
+|---|---|---|
+| groundedness | 4.75 | 4.00 |
+| policy compliance | 5.00 | 5.00 |
+| citation quality | 4.88 | 4.00 |
+| completeness | 5.00 | 4.00 |
+| customer tone | 5.00 | 4.00 |
+| check: route matches sop | 100% | 100% |
+| check: citations valid | 100% | 100% |
+| check: no fraud language to customer | 100% | 100% |
+| check: rationale min points | 100% | 100% |
 
 **Failure analysis.** *fast_track_front_breakage_1*: expected FAST_TRACK, got STANDARD_REVIEW (photo F_Breakage, CNN said F_Crushed; rule: photo confidence 0.67 < 0.7; estimate $5,000 >= $3,500). *fast_track_rear_breakage_1*: expected FAST_TRACK, got STANDARD_REVIEW (photo R_Breakage, CNN said R_Breakage; rule: photo confidence 0.48 < 0.7). Because routing is deterministic, every routing error traces back to an input signal - most often the photo model's damage type or confidence - rather than to the language model.
 
@@ -341,6 +341,6 @@ deployment on Amazon Bedrock with guardrails.
 
 Source code, the executed Colab notebook, MLOps artifacts (DVC pipeline, MLflow store, TensorBoard logs, model cards,
 runbook, CI/CD workflows), the slide deck and the demo video are in the public repository: https://github.com/Pranjal101Shrivastava/ClaimSense.
-Live demo: (Hugging Face Space link added after deployment).
+Live demo: https://claimsense-insuranceclaim-aiassistant.streamlit.app.
 
 # References {.unnumbered}

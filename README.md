@@ -62,8 +62,8 @@ flowchart LR
 | Fraud model |  | recall / precision @ cost threshold | 0.919 / 0.150 |
 | Fraud model |  | expected cost vs pay-all (test) | $364,500 vs $925,000 |
 | Retrieval | hybrid BM25 + MiniLM (RRF) | Recall@4 / MRR | 0.733 / 0.671 |
-| Agents | offline: rule-based | route accuracy | 0.917 |
-| Agents |  | judge mean (1-5) / pass rate | 4.20 / 1.00 |
+| Agents | live: gemini-3.1-flash-lite, gemini-3.5-flash-lite | route accuracy | 0.750 |
+| Agents |  | judge mean (1-5) / pass rate | 4.92 / 1.00 |
 | Fairness |  | FPR gap sex / age (pp) | 3.9 / 18.1 |
 <!-- RESULTS:END -->
 

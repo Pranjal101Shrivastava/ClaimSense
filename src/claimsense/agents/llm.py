@@ -84,6 +84,7 @@ class LLM:
         self._last = 0.0
         self._lock = threading.Lock()
         self.client = None
+        self._started_live = not self.offline
         if not self.offline:
             from google import genai
 
@@ -92,7 +93,8 @@ class LLM:
 
     @property
     def mode(self) -> str:
-        return "offline" if self.offline else "live"
+        return "offline" if (self.offline and not getattr(self, "_started_live", False)) else (
+            "live" if not self.offline else "live-degraded")
 
     def _wait(self):
         with self._lock:
@@ -162,6 +164,13 @@ class LLM:
                     code = getattr(e, "code", None)
                     msg = str(e)
                     last_err = f"{model}: {code} {msg[:160]}"
+                    if code in (400, 401, 403) and ("key" in msg.lower() or "permission" in msg.lower()
+                                                    or "unauthenticated" in msg.lower()):
+                        # invalid/blocked key: retrying or switching model cannot help -> go offline at once
+                        print(f"Gemini rejected the API key ({code}); continuing with rule-based agents. {msg[:120]}")
+                        self.offline = True
+                        telemetry.add(CallRecord(telemetry.run_id, agent, "rule-based", "fallback", 0.0, error=last_err))
+                        return {**fallback(), "_degraded": True}
                     if code == 404 or "not found" in msg.lower():
                         self.exhausted.add(model)
                         break

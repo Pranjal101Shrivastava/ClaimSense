@@ -149,12 +149,14 @@ minimising expected validation cost *5000·FN(t) + 300·FP(t)*.
 ## Retrieval and agents
 
 Clauses are indexed with BM25 and with normalised all-MiniLM-L6-v2 embeddings; hybrid ranking uses weighted
-reciprocal-rank fusion (*k* = 60, equal weights). Agents use Gemini 2.5 Flash (falling back to Flash-Lite and Gemma 3
-when free quotas run out) at temperature 0.2 with JSON-schema constrained outputs; responses are cached so evaluation
+reciprocal-rank fusion (*k* = 60, equal weights). Agents use Gemini 3.5 Flash-Lite (falling back to other Flash models the key is offered, and Gemma 3,
+when a model is retired or a free quota runs out) at temperature 0.2 with JSON-schema constrained outputs; responses are cached so evaluation
 re-runs cost no quota. Business rules (routing table, cost multipliers, deductible arithmetic) live in unit-tested
 Python. The judge scores groundedness, policy compliance, citation quality, completeness and customer tone (1–5) and
-adds four deterministic checks: the draft's route equals the SOP result, all citations come from the allowed set, the
-customer message contains no fraud language, and the rationale has at least three points.
+adds five deterministic checks: the draft's route equals the SOP result, all citations come from the allowed set, the
+customer message contains no fraud language, the customer message stays provisional (it never announces approval, a
+decline or a guaranteed payment before an adjuster confirms, SOP-TRIAGE-2026 §6.1), and the rationale has at least
+three points.
 
 ## MLOps and AgentOps
 

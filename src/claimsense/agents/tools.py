@@ -124,3 +124,18 @@ FRAUD_WORDS = re.compile(r"\b(fraud\w*|suspic\w*|investigat\w*|SIU|special inves
 def customer_message_is_clean(text: str) -> bool:
     """SOP-TRIAGE-2026 §5.1: customer messages never mention fraud, suspicion or investigations."""
     return not FRAUD_WORDS.search(text or "")
+
+
+# A ClaimSense message is a draft the adjuster sends after confirming the recommendation (SOP-TRIAGE-2026 §6.1,
+# GOV-AI-2026 §2.1), so it must not present an outcome as final: no "approved"/"declined", no promised payment.
+FINAL_DECISION = re.compile(
+    r"\b(approved|declined|denied|rejected)\b(?!\s+repair)"                       # "approved repairer" is fine
+    r"|\bwe\s+will\s+(pay|issue|send|deposit|transfer|refund)\b"
+    r"|\b(payment|payout|funds?|reimbursement|money)\b[^.]{0,50}?\b(will|shall)\s+(be\s+)?"
+    r"(made|paid|issued|processed|sent|deposited|transferred|arrive)\b",
+    re.I)
+
+
+def customer_message_is_provisional(text: str) -> bool:
+    """True if the message does not announce an approval, a decline or a guaranteed payment."""
+    return not FINAL_DECISION.search(text or "")

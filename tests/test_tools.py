@@ -57,6 +57,15 @@ def test_photo_mismatch_and_description_parsing():
     assert tools.photo_mismatch("front", "severe", front_photo) is None
 
 
+def test_customer_message_is_provisional():
+    ok = ["Once an adjuster has confirmed the details, fast-track payments are usually made within 3 business days.",
+          "You may use any approved repairer.", "An adjuster will review your claim within 10 business days."]
+    bad = ["Your claim has been approved.", "Payment will be processed within 2 to 3 business days.",
+           "We will pay $1,200 to your account.", "Unfortunately your claim is declined."]
+    assert all(tools.customer_message_is_provisional(t) for t in ok)
+    assert not any(tools.customer_message_is_provisional(t) for t in bad)
+
+
 def test_customer_message_filter():
     assert tools.customer_message_is_clean("We will contact you within 10 business days.")
     assert not tools.customer_message_is_clean("Your claim was sent to our fraud team.")

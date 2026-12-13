@@ -15,7 +15,7 @@ adjuster -> judge -> (one revision) -> end. See `agents/graph.py`.
 | Judge | Gemini + checks | draft + findings | 5 rubric scores, 4 deterministic checks, feedback | heuristic scores |
 
 **Guardrails.** Route and payout are computed in code and cannot be changed by the LLM; citations are filtered to
-retrieved ids; customer messages are checked for fraud language; protected attributes are excluded from
+retrieved ids; customer messages are checked for fraud language and must stay provisional (no approval, decline or promised payment before an adjuster confirms, SOP-TRIAGE-2026 §6.1); protected attributes are excluded from
 indicators; temperature 0.2 and JSON-schema constrained outputs.
 
 **Models and cost.** Gemini API free tier: `gemini-3.5-flash-lite`, then `gemini-2.5-flash`, `gemini-2.5-flash-lite` and `gemma-3-27b-it` (retired names are skipped and currently offered Flash models discovered automatically)

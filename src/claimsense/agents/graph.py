@@ -201,17 +201,20 @@ def build_graph(llm: LLM, tel: Telemetry):
         feedback = (prev.get("feedback") or "improve the draft") if prev and not prev["passed"] else None
 
         def fb():
-            msgs = {"FAST_TRACK": f"Good news: your claim is approved for fast-track payment. Based on the photo we "
-                                  f"estimate repairs at about ${est['estimate']:,.0f}; after your ${c['Deductible']} "
-                                  f"deductible we expect to pay about ${payout or 0:,.0f} within 3 business days.",
+            msgs = {"FAST_TRACK": f"Thank you for your claim. It qualifies for our fast-track process. Based on the "
+                                  f"photo we estimate repairs at about ${est['estimate']:,.0f}; after your "
+                                  f"${c['Deductible']} deductible that would mean a payment of about "
+                                  f"${payout or 0:,.0f}. Once an adjuster has confirmed the details, fast-track "
+                                  f"payments are usually made within 3 business days.",
                     "STANDARD_REVIEW": "Thank you for your claim. An adjuster will review it in full and may contact "
                                        "you for more photos or a repair quote. We aim to finish within 10 business days.",
                     "SIU_REFERRAL": "Thank you for your claim. We need to complete some additional verification "
                                     "before we can continue, and a member of our team will contact you shortly. This "
                                     "can take up to 30 days.",
-                    "NOT_COVERED": "Thank you for your claim. Your policy is liability-only, which covers damage you "
-                                   "cause to others but not repairs to your own vehicle (policy section 4.6). If "
-                                   "another driver caused the accident, we can help you claim from their insurer."}
+                    "NOT_COVERED": "Thank you for your claim. Your policy appears to be liability-only, which covers "
+                                   "damage you cause to others but not repairs to your own vehicle (policy section "
+                                   "4.6). An adjuster will confirm this and contact you. If another driver caused the "
+                                   "accident, we can help you claim from their insurer."}
             return {"recommended_route": rt["route"],
                     "rationale": [f"Route {rt['route']}: {rt['rule']}.",
                                   f"Photo: {d['pretty']} (confidence {d['confidence']:.2f}); estimate "
@@ -230,7 +233,11 @@ def build_graph(llm: LLM, tel: Telemetry):
                   "not change it. Give at least three rationale points grounded in the findings, a short, polite "
                   "customer message with next steps and timelines (never mention fraud, suspicion, investigation, "
                   "risk scores or red flags to the customer), next actions for staff, and cite only clause ids from "
-                  "the allowed list.\n\n"
+                  "the allowed list. The customer message is a draft that is sent only after a licensed adjuster "
+                  "confirms the recommendation, so it must stay provisional: never say the claim is approved, "
+                  "declined, denied or accepted, and never promise that a payment will be made or on a date; say "
+                  "what is expected once an adjuster has confirmed (e.g. 'fast-track payments are usually made "
+                  "within 3 business days of confirmation').\n\n"
                   f"Route: {rt['route']} because {rt['rule']}\n"
                   f"Damage: {d['pretty']} (confidence {d['confidence']:.2f}); repair estimate ${est['estimate']:,.0f} "
                   f"(range ${est['low']:,.0f}-${est['high']:,.0f}); deductible ${c['Deductible']}; "
@@ -255,6 +262,7 @@ def build_graph(llm: LLM, tel: Telemetry):
         checks = {"route_matches_sop": dec.get("recommended_route") == rt["route"],
                   "citations_valid": bool(dec.get("citations")) and set(dec["citations"]) <= allowed,
                   "no_fraud_language_to_customer": tools.customer_message_is_clean(dec.get("customer_message", "")),
+                  "customer_message_provisional": tools.customer_message_is_provisional(dec.get("customer_message", "")),
                   "rationale_min_points": len(dec.get("rationale", [])) >= 3}
 
         def fb():
@@ -262,14 +270,16 @@ def build_graph(llm: LLM, tel: Telemetry):
             return {"groundedness": base, "policy_compliance": 5.0 if checks["route_matches_sop"] else 1.0,
                     "citation_quality": 4.0 if checks["citations_valid"] else 2.0,
                     "completeness": 4.0 if checks["rationale_min_points"] else 2.0,
-                    "customer_tone": 4.0 if checks["no_fraud_language_to_customer"] else 1.0,
+                    "customer_tone": 4.0 if (checks["no_fraud_language_to_customer"]
+                                             and checks["customer_message_provisional"]) else 1.0,
                     "feedback": "; ".join(k for k, v in checks.items() if not v) or "heuristic judge: checks passed"}
 
         prompt = ("You are a strict quality reviewer for insurance claim recommendations. Score the draft from 1 "
                   "(poor) to 5 (excellent) on: groundedness (every statement is supported by the findings), "
                   "policy_compliance (follows the SOP route and rules), citation_quality (cites the right clauses), "
                   "completeness (rationale, customer next steps, staff actions), customer_tone (clear, polite, no "
-                  "fraud language). Give one sentence of actionable feedback.\n\n"
+                  "fraud language, and provisional: it must not announce approval, a decline or a guaranteed payment "
+                  "before an adjuster confirms). Give one sentence of actionable feedback.\n\n"
                   f"Findings: route {rt['route']} because {rt['rule']}; damage {state['damage']['pretty']} "
                   f"(confidence {state['damage']['confidence']:.2f}); estimate "
                   f"${state['damage']['estimate']['estimate']:,.0f}; coverage: {state['policy'].get('reasoning', '')}\n"

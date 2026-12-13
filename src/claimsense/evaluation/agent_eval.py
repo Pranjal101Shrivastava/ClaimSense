@@ -2,7 +2,7 @@
 
 24 scenarios = 8 types x 3 held-out test photos. Each has an expected route from the SOP. We measure:
 * route accuracy overall and per scenario type, and a route confusion matrix;
-* LLM-as-judge rubric scores (5 dimensions) and four deterministic checks;
+* LLM-as-judge rubric scores (5 dimensions) and five deterministic checks;
 * revision rate (drafts that failed the judge and were rewritten);
 * multimodal checks of the intake LLM: does it see front/rear correctly from the photo alone?
 * agreement of the coverage agent with the coverage rule;

@@ -1,7 +1,6 @@
 {
   "mode": "live",
   "models": [
-    "gemini-3.1-flash-lite",
     "gemini-3.5-flash-lite"
   ],
   "n_scenarios": 8,
@@ -16,12 +15,12 @@
     "standard_front_crushed": 1.0,
     "standard_rear_crushed": 1.0
   },
-  "judge_overall_mean": 4.925,
+  "judge_overall_mean": 4.824999999999999,
   "judge_pass_rate": 1.0,
   "judge_mean": {
-    "groundedness": 4.75,
-    "policy_compliance": 5.0,
-    "citation_quality": 4.875,
+    "groundedness": 4.625,
+    "policy_compliance": 4.875,
+    "citation_quality": 4.625,
     "completeness": 5.0,
     "customer_tone": 5.0
   },
@@ -29,16 +28,17 @@
     "route_matches_sop": 1.0,
     "citations_valid": 1.0,
     "no_fraud_language_to_customer": 1.0,
+    "customer_message_provisional": 1.0,
     "rationale_min_points": 1.0
   },
-  "revision_rate": 0.125,
+  "revision_rate": 0.0,
   "cnn_accuracy_on_scenarios": 0.5,
   "intake_photo_location_accuracy": 1.0,
   "coverage_agreement_with_rule": 1.0,
-  "latency_s_mean": 40.86375,
-  "latency_s_p95": 84.29799999999997,
-  "llm_calls_mean": 4.5,
-  "tokens_per_claim_mean": 4316.625,
+  "latency_s_mean": 31.04,
+  "latency_s_p95": 37.571,
+  "llm_calls_mean": 4.25,
+  "tokens_per_claim_mean": 4203.375,
   "fallback_rate": 0.0,
   "misses": [
     {
